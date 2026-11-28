@@ -10,7 +10,12 @@ metadata:
 
 # Documentation
 
-Documentation settings are not configured. Tell the user to use the `/spindle-project-setup` skill to configure project-specific documentation guidance. STOP; do not proceed until settings are configured.
+## Project documentation settings
+- Framework: Markdown only
+- Structure: Topic-based guides
+- Editorial style: GitLab Documentation Style Guide
+- Mermaid diagrams: enabled
+- Additional guidelines: none.
 
 ## Workflow
 
