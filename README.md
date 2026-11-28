@@ -1,4 +1,4 @@
-# Spindle
+# 🧵 Spindle
 
 Requires Node.js 24.2.0 or newer.
 
