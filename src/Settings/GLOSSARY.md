@@ -9,9 +9,14 @@ Template Rendering derives commit guidance from Project Settings.
 **Project Settings**:
 The `.spindle/config.json` file holding the project's selected Stacks, preferred
 Spindle package-manager command, registered tooling commands, commit guidance
-settings, VS Code integration opt-in, and Model Profiles.
+settings, documentation settings, VS Code integration opt-in, and Model Profiles.
 
 _Avoid_: Config
+
+**Documentation settings**:
+Project Settings that select the project's documentation framework, information
+structure, editorial style, Mermaid authoring permission, and additional writing
+guidelines.
 
 **Model Profile**:
 A named, workload-based, ordered list of preferred models that Spindle assigns

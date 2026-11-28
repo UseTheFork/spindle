@@ -1,0 +1,66 @@
+import type { DocumentationSettings } from "@spindle/Settings/Models/DocumentationSettings";
+import { ProjectSettingsService } from "@spindle/Settings/Services/ProjectSettingsService";
+import { ComputedVariableProvider } from "@spindle/TemplateRendering/Computed/ComputedVariableProvider";
+
+const frameworkLabels: Record<string, string> = {
+  docusaurus: "Docusaurus",
+  markdown: "Markdown only",
+  mkdocs: "MkDocs",
+};
+
+const structureLabels: Record<DocumentationSettings["structure"], string> = {
+  diataxis: "Diátaxis",
+  "red-hat-modular": "Red Hat Modular Documentation",
+  "topic-based-guides": "Topic-based guides",
+  dita: "DITA",
+  "information-mapping": "Information Mapping",
+  "every-page-is-page-one": "Every Page Is Page One",
+  minimalist: "Minimalist documentation",
+  none: "No structure preset",
+};
+
+const styleLabels: Record<DocumentationSettings["style"], string> = {
+  google: "Google Developer Documentation Style Guide",
+  microsoft: "Microsoft Writing Style Guide",
+  gitlab: "GitLab Documentation Style Guide",
+  "red-hat": "Red Hat Supplementary Style Guide",
+  kubernetes: "Kubernetes Documentation Style Guide",
+  apple: "Apple Style Guide",
+  mailchimp: "Mailchimp Content Style Guide",
+};
+
+const missingDocumentationSettings =
+  "Documentation settings are not configured. Run the `spindle-project-setup` skill to configure project-specific documentation guidance.";
+
+export class DocumentationGuidanceProvider extends ComputedVariableProvider {
+  public render(): string {
+    const state = ProjectSettingsService.current(this.app);
+    if (state.status === "absent") return missingDocumentationSettings;
+    if (state.status === "invalid") {
+      throw new Error(
+        `Cannot render documentation guidance from invalid Project Settings: ${state.reason}`,
+      );
+    }
+
+    const settings = state.data.documentation;
+    if (settings === undefined) return missingDocumentationSettings;
+
+    const framework = frameworkLabels[settings.framework] ?? settings.framework;
+    const guidelines =
+      settings.extra_guidelines.length === 0
+        ? ["- Additional guidelines: none."]
+        : [
+            "- Additional guidelines:",
+            ...settings.extra_guidelines.map((guideline) => `  - ${guideline}`),
+          ];
+
+    return [
+      "## Project documentation settings",
+      `- Framework: ${framework}`,
+      `- Structure: ${structureLabels[settings.structure]}`,
+      `- Editorial style: ${styleLabels[settings.style]}`,
+      `- Mermaid diagrams: ${settings.enable_mermaid ? "enabled" : "disabled"}`,
+      ...guidelines,
+    ].join("\n");
+  }
+}

@@ -4,6 +4,7 @@ import {
   commitSettingsSchema,
   defaultCommitSettings,
 } from "@spindle/Settings/Models/CommitSettings";
+import { documentationSettingsSchema } from "@spindle/Settings/Models/DocumentationSettings";
 import {
   defaultModelsSettings,
   modelsSettingsSchema,
@@ -66,6 +67,9 @@ export const projectSettingsSchema = z.looseObject({
   commit: commitSettingsSchema
     .default(defaultCommitSettings)
     .describe("Conventional Commit guidance settings."),
+  documentation: documentationSettingsSchema
+    .optional()
+    .describe("Project documentation framework, structure, and editorial settings."),
   sdd: sddSettingsSchema.optional().describe("Shared SDD worktree and setup settings."),
   update: updateSettingsSchema
     .default(defaultUpdateSettings)

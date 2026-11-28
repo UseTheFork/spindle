@@ -2,6 +2,7 @@ import type { ComputedVariableRegistry } from "@spindle/TemplateRendering/Comput
 import { BalancedModelProfileProvider } from "@spindle/TemplateRendering/Computed/Providers/BalancedModelProfileProvider";
 import { CommitGuidanceProvider } from "@spindle/TemplateRendering/Computed/Providers/CommitGuidanceProvider";
 import { DeepModelProfileProvider } from "@spindle/TemplateRendering/Computed/Providers/DeepModelProfileProvider";
+import { DocumentationGuidanceProvider } from "@spindle/TemplateRendering/Computed/Providers/DocumentationGuidanceProvider";
 import { FastModelProfileProvider } from "@spindle/TemplateRendering/Computed/Providers/FastModelProfileProvider";
 import { PrivateSkillDescriptionProvider } from "@spindle/TemplateRendering/Computed/Providers/PrivateSkillDescriptionProvider";
 import { ProjectGuidanceProvider } from "@spindle/TemplateRendering/Computed/Providers/ProjectGuidanceProvider";
@@ -13,6 +14,7 @@ import { WorkflowStepGuidanceProvider } from "@spindle/TemplateRendering/Compute
 export const computedVariableProviders = {
   model_balanced: BalancedModelProfileProvider,
   commit_guidance: CommitGuidanceProvider,
+  documentation_guidance: DocumentationGuidanceProvider,
   model_deep: DeepModelProfileProvider,
   model_fast: FastModelProfileProvider,
   private_skill_description: PrivateSkillDescriptionProvider,
