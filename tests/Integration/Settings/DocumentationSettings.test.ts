@@ -49,13 +49,7 @@ test("documentation settings are optional and update rendered guidance when conf
   run(["settings", "set", "documentation", JSON.stringify(documentation)]);
 
   const configuredStyleSkill = await readFile(skillPath, "utf8");
-  const workflowSkillPath = join(
-    project,
-    ".github",
-    "skills",
-    "documentation-update-workflow",
-    "SKILL.md",
-  );
+  const workflowSkillPath = join(project, ".github", "skills", "documentation", "SKILL.md");
   const configuredWorkflowSkill = await readFile(workflowSkillPath, "utf8");
   for (const renderedSkill of [configuredStyleSkill, configuredWorkflowSkill]) {
     expect(renderedSkill).toContain("Framework: MkDocs");

@@ -73,8 +73,8 @@ export const blueprintCatalog: BlueprintCatalogDefinition = {
       path: "public-ref-documentation-style/",
       stacks: [],
     },
-    "documentation-update-workflow": {
-      path: "documentation-update-workflow/",
+    documentation: {
+      path: "documentation/",
       stacks: [],
     },
     "private-prototype": { path: "private-prototype/", stacks: [] },

@@ -12,7 +12,7 @@ metadata:
 
 {{ computed.documentation_guidance }}
 
-If the guidance above says settings are not configured, ask the user to run the `spindle-project-setup` skill before applying project-specific conventions.
+If the guidance above says settings are not configured, tell the user to use the `/spindle-project-setup` skill before applying project-specific conventions.
 
 ## Framework conventions
 

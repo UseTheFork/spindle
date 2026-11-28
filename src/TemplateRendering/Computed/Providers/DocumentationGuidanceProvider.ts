@@ -30,7 +30,7 @@ const styleLabels: Record<DocumentationSettings["style"], string> = {
 };
 
 const missingDocumentationSettings =
-  "Documentation settings are not configured. Run the `spindle-project-setup` skill to configure project-specific documentation guidance.";
+  "Documentation settings are not configured. Tell the user to use the `/spindle-project-setup` skill to configure project-specific documentation guidance. STOP; do not proceed until settings are configured.";
 
 export class DocumentationGuidanceProvider extends ComputedVariableProvider {
   public render(): string {
