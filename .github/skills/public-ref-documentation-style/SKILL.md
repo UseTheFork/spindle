@@ -11,9 +11,9 @@ metadata:
 # Documentation Writing Reference
 
 ## Project documentation settings
-- Framework: Markdown only
-- Structure: Topic-based guides
-- Editorial style: GitLab Documentation Style Guide
+- Framework: Docusaurus
+- Structure: Diátaxis
+- Editorial style: Google Developer Documentation Style Guide
 - Mermaid diagrams: enabled
 - Additional guidelines: none.
 
