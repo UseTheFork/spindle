@@ -1,5 +1,11 @@
 # @usethefork/spindle
 
+## 0.9.0
+
+### Minor Changes
+
+- [#24](https://github.com/UseTheFork/spindle/pull/24) [`02fc536`](https://github.com/UseTheFork/spindle/commit/02fc536b06f198319f9e93551d12161f2b2d8e3d) Thanks [@UseTheFork](https://github.com/UseTheFork)! - Add documentation workflows, task checkpoints, configurable model and documentation settings, update auto-commits, and improved workflow guidance.
+
 ## 0.8.0
 
 ### Minor Changes
