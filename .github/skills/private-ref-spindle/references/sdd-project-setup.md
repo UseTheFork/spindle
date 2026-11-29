@@ -4,7 +4,9 @@ Run `pnpm spindle settings` commands from the original checkout of an initialize
 
 ## Workflow
 
-Before acting on each node, announce `Step <node ID> - <node label>`. Announce resumed steps and loop re-entries. After each decision, state its result and selected branch before entering the next node. Select the mode from the calling context before entering A.
+Before acting on each node, announce `Step <node ID> - <node label> (Skill: <skill name>)
+
+`. Announce resumed steps and loop re-entries. After each decision, state its result and selected branch before entering the next node. Select the mode from the calling context before entering A.
 
 While following a subworkflow, announce each step as `Step <node ID> - <node label> (<subworkflow title>)`. Use the node ID and label from the active flowchart and the title of the subworkflow, not a generic section heading such as `Workflow`. Use this format for resumed steps and loop re-entries too. When you return to the parent workflow, use its announcement format again. All other workflow guidance still applies.
 

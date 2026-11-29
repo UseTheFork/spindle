@@ -20,7 +20,9 @@ registry is missing, report the prerequisite and stop.
 
 ## Workflow
 
-Announce `Step <node ID> - <node label>` before acting on each node, including resumed steps and loop re-entries. After each decision, state its result and selected branch before entering the target node.
+Before acting on each node, announce `Step <node ID> - <node label> (Skill: <skill name>)
+
+`. Announce resumed steps and loop re-entries. After each decision, state its result and selected branch before entering the next node. Select the mode from the calling context before entering A.
 
 ```mermaid
 flowchart TD

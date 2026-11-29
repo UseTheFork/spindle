@@ -16,6 +16,10 @@ Accept one optional design file path. If omitted, use the feature workspace's `d
 
 ## Workflow
 
+Before acting on each node, announce `Step <node ID> - <node label> (Skill: <skill name>)
+
+`. Announce resumed steps and loop re-entries. After each decision, state its result and selected branch before entering the next node. Select the mode from the calling context before entering A.
+
 ```mermaid
 flowchart TD
     A[1. Confirm the source and workspace] --> B[2. Explore and propose test seams]

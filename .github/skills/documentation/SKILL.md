@@ -5,7 +5,7 @@ disable-model-invocation: false
 user-invocable: true
 metadata:
   spindle:
-    version: 2.0.0
+    version: 2.1.0
 ---
 
 # Documentation
@@ -19,31 +19,49 @@ metadata:
 
 ## Workflow
 
-Announce `Step <node ID> - <node label>` before acting on each node, including resumed steps and loop re-entries. After each decision, state its result and selected branch before entering the target node.
+Before acting on each node, announce `Step <node ID> - <node label> (Skill: <skill name>)
+
+`. Announce resumed steps and loop re-entries. After each decision, state its result and selected branch before entering the next node. Select the mode from the calling context before entering A.
 
 ```mermaid
 flowchart TD
-    A[Load settings and writing reference] --> B[Inspect the change and existing documentation]
-    B --> C{Documentation update needed?}
+    A[Load settings and writing reference] --> H[Inspect existing documentation]
+    H -- Change to inspect --> B[Inspect the change]
+    H -- Documentation request only --> I[Use grill]
+    B -- Explicit documentation request --> I
+    B -- No explicit documentation request --> C{Documentation update needed?}
+    I --> D[Plan documentation changes]
     C -- No --> F[Report outcome]
     C -- Unclear --> G[Clarify documentation scope]
     G --> C
-    C -- Yes --> D[Plan documentation changes]
+    C -- Yes --> D
     D --> E[Update and verify documentation]
     E --> F
 ```
 
 ### A. Load settings and writing reference
 
-Read the project documentation guidance above and load the `public-ref-documentation-style` skill. If the guidance says settings are not configured, tell the user to use the `/spindle-project-setup` skill. STOP. Do not proceed to Step B or assess or edit documentation until setup is complete. Resume only after the rendered guidance reflects the configured settings.
+Read the project documentation guidance above and load the `public-ref-documentation-style` skill. If the guidance says settings are not configured, tell the user to use the `/spindle-project-setup` skill. STOP. Do not proceed to Step H or inspect, assess, or edit documentation until setup is complete. Resume only after the rendered guidance reflects the configured settings.
 
-**Complete when:** project settings and the documentation writing reference are available, selecting B.
+**Complete when:** project settings and the documentation writing reference are available, selecting H.
 
-### B. Inspect the change and existing documentation
+### H. Inspect existing documentation
 
-Identify the behavior, interface, workflow, or decision changed by the task. Inspect relevant source and configuration, existing documentation, and the project's documentation tooling. Find authoritative pages and identify the intended audience. Do not assume that a code change requires a documentation change.
+Inspect existing documentation and the project's documentation tooling. Find authoritative pages and identify the intended audience and existing conventions.
 
-**Complete when:** the change, relevant documentation, audience, and existing conventions are understood, selecting C.
+**Complete when:** the relevant documentation, audience, and existing conventions are understood, selecting B if there is a change to inspect, or I for an explicit documentation request without a change to inspect.
+
+### B. Inspect the change
+
+Identify the behavior, interface, workflow, or decision changed by the task. Inspect relevant source and configuration. For code changes, use Git to inspect relevant staged, unstaged, and untracked changes, and any relevant commit or branch diff identified by the request. Do not assume that a code change requires a documentation change.
+
+**Complete when:** the change is understood, selecting I for an explicit documentation request or C otherwise.
+
+### I. Use grill
+
+Use the `grill` skill to establish a shared understanding of the explicit documentation request. Wait for the user to confirm the summary before continuing.
+
+**Complete when:** the user confirms the shared understanding, selecting D.
 
 ### C. Documentation update needed?
 

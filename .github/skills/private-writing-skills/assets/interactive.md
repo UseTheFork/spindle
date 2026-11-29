@@ -20,7 +20,9 @@ description: "[description appropriate to visibility and invocation]"
 
 [Required guidance for all paths, if any.]
 
-On entering each node, announce `Step <node path> - <label path>` before acting. Announce resumed steps and loop re-entries; state each decision result and selected branch. For sub-flowcharts, use dot-separated ancestor IDs and labels separated by `/`.
+Before acting on each node, announce `Step <node ID> - <node label> (Skill: <skill name>)
+
+`. Announce resumed steps and loop re-entries. After each decision, state its result and selected branch before entering the next node. Select the mode from the calling context before entering A.
 
 ```mermaid
 flowchart TD
