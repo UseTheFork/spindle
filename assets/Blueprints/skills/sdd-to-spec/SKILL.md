@@ -16,6 +16,8 @@ Accept one optional design file path. If omitted, use the feature workspace's `d
 
 ## Workflow
 
+{{ computed.workflow_step_guidance }}
+
 ```mermaid
 flowchart TD
     A[1. Confirm the source and workspace] --> B[2. Explore and propose test seams]

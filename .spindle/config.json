@@ -1,5 +1,5 @@
 {
-  "$schema": "https://unpkg.com/@use-the-fork/spindle@0.7.0/build/spindle.schema.json",
+  "$schema": "https://unpkg.com/@use-the-fork/spindle@0.8.0/build/spindle.schema.json",
   "stacks": [
     "typescript"
   ],
@@ -61,8 +61,15 @@
     "allowed_scopes": [],
     "allow_breaking_changes": false
   },
+  "documentation": {
+    "framework": "docusaurus",
+    "structure": "diataxis",
+    "style": "google",
+    "enable_mermaid": true,
+    "extra_guidelines": []
+  },
   "update": {
-    "auto_commit": false,
+    "auto_commit": true,
     "commit_message": "chore: update spindle"
   },
   "models": {

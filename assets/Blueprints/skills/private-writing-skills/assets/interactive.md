@@ -20,7 +20,7 @@ description: "[description appropriate to visibility and invocation]"
 
 [Required guidance for all paths, if any.]
 
-On entering each node, announce `Step <node path> - <label path>` before acting. Announce resumed steps and loop re-entries; state each decision result and selected branch. For sub-flowcharts, use dot-separated ancestor IDs and labels separated by `/`.
+{{ computed.workflow_step_guidance }}
 
 ```mermaid
 flowchart TD
