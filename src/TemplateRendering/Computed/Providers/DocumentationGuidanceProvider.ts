@@ -1,5 +1,6 @@
 import type { DocumentationSettings } from "@spindle/Settings/Models/DocumentationSettings";
 import { ProjectSettingsService } from "@spindle/Settings/Services/ProjectSettingsService";
+import { MD } from "@spindle/Support/MD";
 import { ComputedVariableProvider } from "@spindle/TemplateRendering/Computed/ComputedVariableProvider";
 
 const frameworkLabels: Record<string, string> = {
@@ -48,19 +49,19 @@ export class DocumentationGuidanceProvider extends ComputedVariableProvider {
     const framework = frameworkLabels[settings.framework] ?? settings.framework;
     const guidelines =
       settings.extra_guidelines.length === 0
-        ? ["- Additional guidelines: none."]
-        : [
-            "- Additional guidelines:",
-            ...settings.extra_guidelines.map((guideline) => `  - ${guideline}`),
-          ];
+        ? MD.bullet("Additional guidelines: none.")
+        : MD.listToText([
+            MD.bullet("Additional guidelines:"),
+            ...settings.extra_guidelines.map((guideline) => MD.bullet(guideline, 2)),
+          ]);
 
-    return [
-      "## Project documentation settings",
-      `- Framework: ${framework}`,
-      `- Structure: ${structureLabels[settings.structure]}`,
-      `- Editorial style: ${styleLabels[settings.style]}`,
-      `- Mermaid diagrams: ${settings.enable_mermaid ? "enabled" : "disabled"}`,
-      ...guidelines,
-    ].join("\n");
+    return MD.listToText([
+      MD.heading("Project documentation settings"),
+      MD.bullet(`Framework: ${framework}`),
+      MD.bullet(`Structure: ${structureLabels[settings.structure]}`),
+      MD.bullet(`Editorial style: ${styleLabels[settings.style]}`),
+      MD.bullet(`Mermaid diagrams: ${settings.enable_mermaid ? "enabled" : "disabled"}`),
+      guidelines,
+    ]);
   }
 }

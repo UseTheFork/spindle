@@ -1,5 +1,6 @@
 import { defaultCommitSettings } from "@spindle/Settings/Models/CommitSettings";
 import { ProjectSettingsService } from "@spindle/Settings/Services/ProjectSettingsService";
+import { MD } from "@spindle/Support/MD";
 import { ComputedVariableProvider } from "@spindle/TemplateRendering/Computed/ComputedVariableProvider";
 
 export class CommitGuidanceProvider extends ComputedVariableProvider {
@@ -12,7 +13,7 @@ export class CommitGuidanceProvider extends ComputedVariableProvider {
       const title = `${type}${scope}: ${description}`;
       return title.length <= settings.title_max_length ? title : `${type}${scope}: x`;
     };
-    return [
+    return MD.listToText([
       `The complete first line must be at most ${settings.title_max_length} characters.`,
       settings.allow_body
         ? "A body is optional. Separate it from the title with a blank line."
@@ -25,8 +26,8 @@ export class CommitGuidanceProvider extends ComputedVariableProvider {
         : "Breaking-change notation is disabled. If the change is breaking, tell the user rather than produce a misleading message.",
       "",
       "Examples:",
-      `- ${example("feat", "add login")}`,
-      `- ${example("fix", "handle missing token")}`,
-    ].join("\n");
+      MD.bullet(example("feat", "add login"), 0),
+      MD.bullet(example("fix", "handle missing token"), 0),
+    ]);
   }
 }
