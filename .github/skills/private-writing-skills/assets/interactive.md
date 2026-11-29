@@ -20,9 +20,7 @@ description: "[description appropriate to visibility and invocation]"
 
 [Required guidance for all paths, if any.]
 
-Before acting on each node, announce `Step <node ID> - <node label> (Skill: <skill name>)
-
-`. Announce resumed steps and loop re-entries. After each decision, state its result and selected branch before entering the next node. Select the mode from the calling context before entering A.
+Before acting on each node, announce `Step <node ID> - <node label> (Skill: <skill name>)\n\n`. Announce resumed steps and loop re-entries. After each decision, state its result and selected branch before entering the next node. Select the mode from the calling context before entering A.
 
 ```mermaid
 flowchart TD

@@ -21,9 +21,7 @@ Do not announce workflow steps or load other skills during clarification. Start 
 
 ## Workflow
 
-After confirmation, your first action is to announce `Step A - Define agent role`. Do not read files, load skills, or take another action before this announcement. Before acting on each node, announce `Step <node ID> - <node label> (Skill: <skill name>)
-
-`. Announce resumed steps and loop re-entries. After each decision, state its result and selected branch before entering the next node. Select the mode from the calling context before entering A.
+After confirmation, your first action is to announce `Step A - Define agent role`. Do not read files, load skills, or take another action before this announcement. Before acting on each node, announce `Step <node ID> - <node label> (Skill: <skill name>)\n\n`. Announce resumed steps and loop re-entries. After each decision, state its result and selected branch before entering the next node. Select the mode from the calling context before entering A.
 
 ```mermaid
 flowchart TD

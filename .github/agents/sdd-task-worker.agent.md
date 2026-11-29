@@ -18,9 +18,7 @@ Implement one ordinary SDD task. Return the result to the controller. The contro
 
 ## Workflow
 
-Before acting on each node, announce `Step <node ID> - <node label> (Skill: <skill name>)
-
-`. Announce resumed steps and loop re-entries. After each decision, state its result and selected branch before entering the next node. Select the mode from the calling context before entering A.
+Before acting on each node, announce `Step <node ID> - <node label> (Skill: <skill name>)\n\n`. Announce resumed steps and loop re-entries. After each decision, state its result and selected branch before entering the next node. Select the mode from the calling context before entering A.
 
 For this workflow, announce each step as `Step <node ID> - <node label> (task <task ID>)`, including resumed steps and loop re-entries. Use the assigned task ID. If you do not know it yet, use the standard format without the task suffix until you know it.
 
