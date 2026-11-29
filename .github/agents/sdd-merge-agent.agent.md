@@ -18,7 +18,11 @@ Perform one assigned merge. Use only the assigned branches and worktrees. Do not
 
 ## Workflow
 
-Before acting on each node, announce `Step <node ID> - <node label> (Skill: <skill name>)\n\n`. Announce resumed steps and loop re-entries. After each decision, state its result and selected branch before entering the next node. Select the mode from the calling context before entering A.
+Before acting on each node, announce its step using the format for the current workflow:
+For skill workflows: `Step <node ID> - <node label> (Skill: <skill name>)\n\n`
+For agent workflows: `Step <node ID> - <node label> (Agent: <agent name>)\n\n`
+
+Announce resumed steps and loop re-entries. After each decision, state its result and selected branch before entering the next node. Select the mode from the calling context before entering A.
 
 For this workflow, announce each step as `Step <node ID> - <node label> (merge <assignment ID>)`, including resumed steps and loop re-entries. Use the operation ID or the delivery task ID. Use `(merge unknown)` if neither is available.
 
