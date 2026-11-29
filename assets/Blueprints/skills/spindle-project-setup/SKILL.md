@@ -20,7 +20,7 @@ registry is missing, report the prerequisite and stop.
 
 ## Workflow
 
-Announce `Step <node ID> - <node label>` before acting on each node, including resumed steps and loop re-entries. After each decision, state its result and selected branch before entering the target node.
+{{ computed.workflow_step_guidance }}
 
 ```mermaid
 flowchart TD
