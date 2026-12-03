@@ -118,6 +118,7 @@ export class BlueprintCatalogPlanner {
     blueprintSourceRoot: string,
     selectedStacks: string[],
     mode: "init" | "update",
+    documentationEnabled: boolean,
   ): Promise<BlueprintHandlerCatalogPlan[]> {
     const catalog = BlueprintCatalogOperations.validateBlueprintCatalog(blueprintCatalog);
     const handlerPlans: BlueprintHandlerCatalogPlan[] = [];
@@ -127,6 +128,7 @@ export class BlueprintCatalogPlanner {
         handler.catalogKind,
         handler.sourceDirectory(blueprintSourceRoot),
         selectedStacks,
+        documentationEnabled,
       );
       const destinationDirectory = handler.destinationDirectory(githubDirectory);
       await BlueprintFiles.assertSafeInstallPaths(githubDirectory, [], destinationDirectory);

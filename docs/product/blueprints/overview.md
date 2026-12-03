@@ -23,6 +23,8 @@ catalog entry has a logical key, a source `path`, and a list of supported
 `stacks`. Logical keys identify entries;
 they do not rename installed content. An empty Stack list applies to every
 Stack, and a nonempty list applies when any listed Stack is selected.
+Entries marked `requiresDocumentation` are selected only when
+`documentation.enabled` is not `false`.
 
 The catalog has exactly three sections: `agents`, `instructions`, and
 `skills`. Empty sections are valid. Entries must name existing sources,

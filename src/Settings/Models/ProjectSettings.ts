@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { isAbsolute, win32 } from "node:path";
 
 import {
   commitSettingsSchema,
@@ -23,6 +24,17 @@ import { BuiltInTooling } from "@spindle/Tooling/Models/BuiltInTooling";
 import { z } from "zod";
 
 const singleLine = z.string().regex(/^(?=.*\S)[^\r\n]+$/, "Must be a non-empty single line.");
+export const importsSettingsSchema = z.looseObject({
+  skills: z
+    .array(
+      singleLine.refine(
+        (path) => !isAbsolute(path) && !win32.isAbsolute(path),
+        "Skill import paths must be relative to the project root.",
+      ),
+    )
+    .default([])
+    .describe("Project-relative paths to skill directories to copy during init and update."),
+});
 const toolingEntrySchema = z.looseObject({
   key: z
     .string()
@@ -70,6 +82,9 @@ export const projectSettingsSchema = z.looseObject({
   documentation: documentationSettingsSchema
     .optional()
     .describe("Project documentation framework, structure, and editorial settings."),
+  imports: importsSettingsSchema
+    .optional()
+    .describe("Additional content to copy into the project."),
   sdd: sddSettingsSchema.optional().describe("Shared SDD worktree and setup settings."),
   update: updateSettingsSchema
     .default(defaultUpdateSettings)

@@ -203,6 +203,9 @@ Run \`spindle --version\` to print the installed version.
       stacks,
       spindle_package_manager: spindlePackageManager,
       commit,
+      documentation: (existing.status === "valid" ? existing.data.documentation : undefined) ?? {
+        enabled: true,
+      },
     });
     const lifecycle = await this.app.make(BlueprintLifecycleService);
     const outcomes = await lifecycle.run("init", settings, () =>

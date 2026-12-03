@@ -14,9 +14,9 @@ settings, documentation settings, VS Code integration opt-in, and Model Profiles
 _Avoid_: Config
 
 **Documentation settings**:
-Project Settings that select the project's documentation framework, information
-structure, editorial style, Mermaid authoring permission, and additional writing
-guidelines.
+Project Settings that enable documentation guidance and select the project's
+documentation framework, information structure, editorial style, Mermaid
+authoring permission, and additional writing guidelines.
 
 **Model Profile**:
 A named, workload-based, ordered list of preferred models that Spindle assigns

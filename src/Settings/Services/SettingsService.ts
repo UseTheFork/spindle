@@ -1,8 +1,13 @@
 import { UpdateCommand } from "@spindle/BlueprintManagement/Commands/UpdateCommand";
+import { ConsoleOutputService } from "@spindle/Foundation/ConsoleOutputService";
 import { Service } from "@spindle/Foundation/Service";
 import { commitSettingsSchema } from "@spindle/Settings/Models/CommitSettings";
+import { documentationSettingsSchema } from "@spindle/Settings/Models/DocumentationSettings";
 import { modelsSettingsSchema } from "@spindle/Settings/Models/ModelSettings";
-import { projectSettingsSchema } from "@spindle/Settings/Models/ProjectSettings";
+import {
+  importsSettingsSchema,
+  projectSettingsSchema,
+} from "@spindle/Settings/Models/ProjectSettings";
 import { sddSettingsSchema } from "@spindle/Settings/Models/SddSettings";
 import { updateSettingsSchema } from "@spindle/Settings/Models/UpdateSettings";
 import { vsCodeSettingsSchema } from "@spindle/Settings/Models/VsCodeSettings";
@@ -16,6 +21,8 @@ import { z } from "zod";
 const keys = new Set([
   ...Object.keys(projectSettingsSchema.shape).filter((key) => key !== "$schema"),
   ...Object.keys(commitSettingsSchema.shape).map((field) => `commit.${field}`),
+  ...Object.keys(documentationSettingsSchema.shape).map((field) => `documentation.${field}`),
+  ...Object.keys(importsSettingsSchema.shape).map((field) => `imports.${field}`),
   ...Object.keys(sddSettingsSchema.shape).map((field) => `sdd.${field}`),
   ...Object.keys(updateSettingsSchema.shape).map((field) => `update.${field}`),
   ...Object.keys(modelsSettingsSchema.shape).map((field) => `models.${field}`),
@@ -96,7 +103,11 @@ export class SettingsService extends Service {
     const state = ProjectSettingsService.parse(JSON.stringify(value));
     if (state.status !== "valid")
       throw new Error(state.status === "invalid" ? state.reason : "Invalid settings.");
-    await (await this.app.make(UpdateCommand)).run(state.data);
+    const result = await (await this.app.make(UpdateCommand)).run(state.data);
+    const output = await this.app.make(ConsoleOutputService);
+    for (const outcome of result.outcomes) {
+      if (outcome.warning) output.notice("warning", outcome.warning);
+    }
     return ProjectSettingsService.requireCurrent(this.app).settings;
   }
 

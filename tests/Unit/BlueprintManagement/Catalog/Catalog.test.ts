@@ -1,9 +1,8 @@
-import { expect, test } from "vitest";
-
 import {
   BlueprintCatalogOperations,
   blueprintCatalog,
 } from "@spindle/BlueprintManagement/Catalog/BlueprintCatalogOperations";
+import { expect, test } from "vitest";
 
 test("catalog validation preserves schema and path diagnostics for static definitions", () => {
   const entry = { path: "selected.agent.md", stacks: [] };
@@ -123,4 +122,21 @@ test("catalog review eligibility is agent-only and must be boolean", () => {
       catalog({}, {}, { reviewer: { path: "reviewer/", stacks: [], canReview: true } }),
     ),
   ).toThrow(/canReview.*agents/);
+});
+
+test("catalog validates documentation selection metadata", () => {
+  const definition = (requiresDocumentation: unknown) => ({
+    agents: {},
+    instructions: {},
+    skills: {
+      documentation: { path: "documentation/", stacks: [], requiresDocumentation },
+    },
+  });
+  expect(
+    BlueprintCatalogOperations.validateBlueprintCatalog(definition(true)).skills[0]
+      ?.requiresDocumentation,
+  ).toBe(true);
+  expect(() => BlueprintCatalogOperations.validateBlueprintCatalog(definition("true"))).toThrow(
+    /requiresDocumentation.*boolean/,
+  );
 });

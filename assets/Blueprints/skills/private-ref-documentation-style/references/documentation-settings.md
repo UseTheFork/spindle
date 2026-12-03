@@ -1,0 +1,26 @@
+# Documentation Settings Options
+
+- **Framework** — one project-wide choice:
+  - `docusaurus`: Docusaurus documentation site.
+  - `mkdocs`: MkDocs documentation site.
+  - `markdown`: Markdown files without a documentation-site framework.
+  - `Other`: ask for the framework or tool name and store that text as the framework value.
+- **Structure**:
+  - `diataxis`: organize content as tutorials, how-to guides, reference, and explanation.
+  - `red-hat-modular`: organize topics as concepts, procedures, references, and assemblies.
+  - `topic-based-guides`: group content by subject or feature; a guide can combine explanation, procedures, and reference material.
+  - `dita`: create modular, typed topics such as concepts, tasks, and references.
+  - `information-mapping`: organize concise, labeled blocks by information type.
+  - `every-page-is-page-one`: make pages self-contained for readers who arrive through search.
+  - `minimalist`: prioritize user tasks, immediate action, and recovery from errors.
+  - `none`: do not impose a structure preset; preserve the project's existing organization.
+- **Editorial style**:
+  - `google`: clear, concise, reader-focused technical writing.
+  - `microsoft`: approachable, conversational language and consistent terminology.
+  - `gitlab`: concise, direct technical prose that avoids filler and anthropomorphism.
+  - `red-hat`: precise, translation-friendly enterprise technical writing.
+  - `kubernetes`: precise cloud-native terminology and conventions for code, paths, and API names.
+  - `apple`: polished, user-focused technical and interface language.
+  - `mailchimp`: plainspoken product language with tone adapted to the reader's situation.
+- **Mermaid diagrams** — ask whether documentation guidance may author Mermaid diagrams. If enabled, inspect the framework configuration and warn if rendering support is not configured. Do not install plugins or change framework configuration.
+- **Additional guidelines** — ask whether the user has project-specific documentation rules. Collect each rule as a separate string; an empty list is valid.

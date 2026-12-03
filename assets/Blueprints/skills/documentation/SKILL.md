@@ -34,7 +34,7 @@ flowchart TD
 
 ### A. Load settings and writing reference
 
-Read the project documentation guidance above and load the `public-ref-documentation-style` skill. If the guidance says settings are not configured, tell the user to use the `/spindle-project-setup` skill. STOP. Do not proceed to Step H or inspect, assess, or edit documentation until setup is complete. Resume only after the rendered guidance reflects the configured settings.
+Read the project documentation guidance above and load the `private-ref-documentation-style` skill. If the guidance says settings are not configured, tell the user to use the `/spindle-project-setup` skill. STOP. Do not proceed to Step H or inspect, assess, or edit documentation until setup is complete. Resume only after the rendered guidance reflects the configured settings.
 
 **Complete when:** project settings and the documentation writing reference are available, selecting H.
 

@@ -18,10 +18,13 @@ A Skill that can be discovered and referenced by other Skills but is not
 directly invocable by users.
 
 **Skill**:
-A rendered directory under `.github/skills/` in the user's repository, led by a
-`SKILL.md` that carries a version.
+A directory under `.github/skills/` in the user's repository, led by a
+`SKILL.md`.
 
 _Avoid_: Installed Blueprint
+
+**Imported Skill**:
+A Skill copied from a project-selected source outside the Blueprint Catalog.
 
 **Interactive Skill**:
 A Skill whose primary purpose is to direct an agent through ordered actions
