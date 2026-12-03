@@ -69,13 +69,15 @@ export const blueprintCatalog: BlueprintCatalogDefinition = {
     "private-ref-spindle": { path: "private-ref-spindle/", stacks: [] },
     "private-ref-writing-for-agents": { path: "private-ref-writing-for-agents/", stacks: [] },
     "public-ref-domain-modeling": { path: "public-ref-domain-modeling/", stacks: [] },
-    "public-ref-documentation-style": {
-      path: "public-ref-documentation-style/",
+    "private-ref-documentation-style": {
+      path: "private-ref-documentation-style/",
       stacks: [],
+      requiresDocumentation: true,
     },
     documentation: {
       path: "documentation/",
       stacks: [],
+      requiresDocumentation: true,
     },
     "private-prototype": { path: "private-prototype/", stacks: [] },
     "private-retrospective": { path: "private-retrospective/", stacks: [] },

@@ -69,38 +69,13 @@ Load and follow the `spindle-constitution` skill for every project. Supply the r
 
 ### K. Configure documentation settings
 
-Inspect the existing documentation files and framework configuration found in B. Recommend settings that preserve established project conventions where possible, then ask the user to choose or confirm each setting. If no documentation framework or conventions exist, base the recommendation on the project's purpose and audience, and explain the choice. Show the description beside every preset:
-
-- **Framework** — one project-wide choice:
-  - `docusaurus`: Docusaurus documentation site.
-  - `mkdocs`: MkDocs documentation site.
-  - `markdown`: Markdown files without a documentation-site framework.
-  - `Other`: ask for the framework or tool name and store that text as the framework value.
-- **Structure**:
-  - `diataxis`: organize content as tutorials, how-to guides, reference, and explanation.
-  - `red-hat-modular`: organize topics as concepts, procedures, references, and assemblies.
-  - `topic-based-guides`: group content by subject or feature; a guide can combine explanation, procedures, and reference material.
-  - `dita`: create modular, typed topics such as concepts, tasks, and references.
-  - `information-mapping`: organize concise, labeled blocks by information type.
-  - `every-page-is-page-one`: make pages self-contained for readers who arrive through search.
-  - `minimalist`: prioritize user tasks, immediate action, and recovery from errors.
-  - `none`: do not impose a structure preset; preserve the project's existing organization.
-- **Editorial style**:
-  - `google`: clear, concise, reader-focused technical writing.
-  - `microsoft`: approachable, conversational language and consistent terminology.
-  - `gitlab`: concise, direct technical prose that avoids filler and anthropomorphism.
-  - `red-hat`: precise, translation-friendly enterprise technical writing.
-  - `kubernetes`: precise cloud-native terminology and conventions for code, paths, and API names.
-  - `apple`: polished, user-focused technical and interface language.
-  - `mailchimp`: plainspoken product language with tone adapted to the reader's situation.
-- **Mermaid diagrams** — ask whether documentation guidance may author Mermaid diagrams. If enabled, inspect the framework configuration and warn if rendering support is not configured. Do not install plugins or change framework configuration.
-- **Additional guidelines** — ask whether the user has project-specific documentation rules. Collect each rule as a separate string; an empty list is valid.
-
-If documentation settings already exist, show them and recommend preserving them unless the user wants to change them. Before saving, summarize the complete `documentation` object and ask the user to approve it. Check `update.auto_commit` with `{{ computed.spindle_package_manager }} spindle settings get update.auto_commit` and explain that `spindle settings set` re-renders all Blueprints and may create a commit when auto-commit is enabled. After approval, serialize the complete `documentation` object as valid JSON and pass it as one argument to `{{ computed.spindle_package_manager }} spindle settings set documentation`. Do not set individual fields in separate commands.
-
-For `Other`, use framework-agnostic Markdown guidance and ask before relying on framework-specific syntax or features. After saving, run `{{ computed.spindle_package_manager }} spindle settings get documentation` and verify that the generated documentation skills contain the configured guidance.
+{% if computed.documentation_enabled == "false" %}
+Documentation guidance is disabled. Skip this section and select I.
+{% else %}
+Load and follow the `private-ref-documentation-style` skill and its documentation setup reference. Supply the existing documentation files and framework configuration found in B.
 
 **Complete when:** the user-approved documentation settings are saved as one Project Settings group, the rendered guidance reflects those settings, and any unsupported rendering capability is reported, selecting I.
+{% endif %}
 
 ### I. Report setup outcome
 

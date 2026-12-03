@@ -1,4 +1,4 @@
-import { readFile, rm } from "node:fs/promises";
+import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
 import { projectSettingsSchema } from "@spindle/Settings/Models/ProjectSettings";
@@ -26,18 +26,31 @@ test("documentation settings are optional and update rendered guidance when conf
 
   const settingsPath = join(project, ".spindle", "config.json");
   const settings = projectSettingsSchema.parse(JSON.parse(await readFile(settingsPath, "utf8")));
-  expect(settings.documentation).toBeUndefined();
+  expect(settings.documentation?.enabled).toBe(true);
+  expect(run(["settings", "list"]).stdout).toContain("documentation.enabled");
 
   const skillPath = join(
     project,
     ".github",
     "skills",
-    "public-ref-documentation-style",
+    "private-ref-documentation-style",
     "SKILL.md",
   );
   const initialSkill = await readFile(skillPath, "utf8");
   expect(initialSkill).toContain("Documentation settings are not configured.");
   expect(initialSkill).toContain("spindle-project-setup");
+  expect(initialSkill).not.toContain("STOP; do not proceed until settings are configured");
+  const setupReferencePath = join(
+    project,
+    ".github",
+    "skills",
+    "private-ref-documentation-style",
+    "references",
+    "documentation-setup.md",
+  );
+  expect(await readFile(setupReferencePath, "utf8")).toContain(
+    "pnpm spindle settings set documentation",
+  );
 
   const documentation = {
     framework: "mkdocs",
@@ -59,6 +72,48 @@ test("documentation settings are optional and update rendered guidance when conf
     expect(renderedSkill).toContain("Use the product name exactly.");
     expect(renderedSkill).not.toContain("Documentation settings are not configured.");
   }
+
+  const setupPath = join(project, ".github", "skills", "spindle-project-setup", "SKILL.md");
+  await writeFile(skillPath, `${configuredStyleSkill}\nLocal edit\n`);
+  run(["settings", "set", "documentation.enabled", "false"]);
+  await expect(readFile(skillPath)).rejects.toMatchObject({ code: "ENOENT" });
+  await expect(readFile(workflowSkillPath)).rejects.toMatchObject({ code: "ENOENT" });
+  const disabledSetup = await readFile(setupPath, "utf8");
+  expect(disabledSetup).toContain("Documentation guidance is disabled. Skip this section");
+  expect(disabledSetup).not.toContain(
+    "Load and follow the `private-ref-documentation-style` skill",
+  );
+
+  run(["settings", "set", "documentation.enabled", "true"]);
+  expect(await readFile(skillPath, "utf8")).toContain("Framework: MkDocs");
+  expect(await readFile(workflowSkillPath, "utf8")).toContain("Framework: MkDocs");
+  const enabledSetup = await readFile(setupPath, "utf8");
+  expect(enabledSetup).toContain("Load and follow the `private-ref-documentation-style` skill");
+  expect(enabledSetup).not.toContain("Documentation guidance is disabled. Skip this section");
+});
+
+test("initialization respects explicitly disabled documentation", async () => {
+  const project = await makeTempDir("spindle-documentation-disabled-");
+  projects.push(project);
+  await mkdir(join(project, ".spindle"));
+  await writeFile(
+    join(project, ".spindle", "config.json"),
+    JSON.stringify({ stacks: [], documentation: { enabled: false } }),
+  );
+  const result = runCli(
+    project,
+    ["init", "--stack", "typescript", "--spindle-package-manager", "pnpm"],
+    process.env.PATH ?? "",
+  );
+  expect(result.status, result.stderr).toBe(0);
+  for (const name of ["documentation", "private-ref-documentation-style"]) {
+    await expect(
+      readFile(join(project, ".github", "skills", name, "SKILL.md")),
+    ).rejects.toMatchObject({ code: "ENOENT" });
+  }
+  expect(
+    await readFile(join(project, ".github", "skills", "spindle-project-setup", "SKILL.md"), "utf8"),
+  ).toContain("Documentation guidance is disabled. Skip this section");
 });
 
 test("documentation settings validate presets and allow a custom framework", () => {
@@ -86,4 +141,11 @@ test("documentation settings validate presets and allow a custom framework", () 
   });
 
   expect(customFramework.success).toBe(true);
+  if (customFramework.success) expect(customFramework.data.documentation?.enabled).toBe(true);
+  expect(
+    projectSettingsSchema.safeParse({ stacks: [], documentation: { enabled: false } }).success,
+  ).toBe(true);
+  expect(
+    projectSettingsSchema.safeParse({ stacks: [], documentation: { framework: "mkdocs" } }).success,
+  ).toBe(false);
 });

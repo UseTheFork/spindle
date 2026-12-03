@@ -9,7 +9,7 @@ const frameworkLabels: Record<string, string> = {
   mkdocs: "MkDocs",
 };
 
-const structureLabels: Record<DocumentationSettings["structure"], string> = {
+const structureLabels: Record<NonNullable<DocumentationSettings["structure"]>, string> = {
   diataxis: "Diátaxis",
   "red-hat-modular": "Red Hat Modular Documentation",
   "topic-based-guides": "Topic-based guides",
@@ -20,7 +20,7 @@ const structureLabels: Record<DocumentationSettings["structure"], string> = {
   none: "No structure preset",
 };
 
-const styleLabels: Record<DocumentationSettings["style"], string> = {
+const styleLabels: Record<NonNullable<DocumentationSettings["style"]>, string> = {
   google: "Google Developer Documentation Style Guide",
   microsoft: "Microsoft Writing Style Guide",
   gitlab: "GitLab Documentation Style Guide",
@@ -30,8 +30,7 @@ const styleLabels: Record<DocumentationSettings["style"], string> = {
   mailchimp: "Mailchimp Content Style Guide",
 };
 
-const missingDocumentationSettings =
-  "Documentation settings are not configured. Tell the user to use the `/spindle-project-setup` skill to configure project-specific documentation guidance. STOP; do not proceed until settings are configured.";
+const missingDocumentationSettings = "Documentation settings are not configured.";
 
 export class DocumentationGuidanceProvider extends ComputedVariableProvider {
   public render(): string {
@@ -44,7 +43,14 @@ export class DocumentationGuidanceProvider extends ComputedVariableProvider {
     }
 
     const settings = state.data.documentation;
-    if (settings === undefined) return missingDocumentationSettings;
+    if (settings?.enabled === false) return "Documentation guidance is disabled.";
+    if (
+      settings?.framework === undefined ||
+      settings.structure === undefined ||
+      settings.style === undefined ||
+      settings.enable_mermaid === undefined
+    )
+      return missingDocumentationSettings;
 
     const framework = frameworkLabels[settings.framework] ?? settings.framework;
     const guidelines =

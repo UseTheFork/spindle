@@ -29,6 +29,17 @@ must be at least 11 characters (12 when breaking changes are enabled), so every
 supported type can fit. Existing configurations without `commit` use these
 defaults.
 
+`documentation.enabled` defaults to `true`, including for existing projects
+without the setting. Set it to `false` with
+`spindle settings set documentation.enabled false` to remove the managed
+documentation and documentation-style skills and skip documentation setup.
+Removal includes local edits in those managed skill directories. Set it back to
+`true` to restore the skills; previously configured documentation preferences
+are retained. Documentation guidance remains unconfigured until a framework,
+structure, editorial style, and Mermaid preference are chosen during project
+setup. This setting does not disable SDD's separate domain-documentation
+workflow.
+
 [VS Code Integration](../vscode-integration/overview.md) is controlled by the
 default-disabled `vscode.enabled` setting. Enabling it replaces managed VS Code
 settings, the commit-message instruction array, and the commit-message guidance

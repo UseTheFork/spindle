@@ -9,6 +9,7 @@ export type CatalogKind = "agents" | "instructions" | "skills";
 export interface CatalogSourceEntry {
   path: string;
   stacks: readonly (typeof Stacks.supported)[number][];
+  requiresDocumentation?: boolean;
 }
 
 export interface BlueprintCatalogDefinition {
@@ -22,6 +23,7 @@ export interface CatalogEntry {
   path: string;
   directory: boolean;
   stacks: string[];
+  requiresDocumentation?: boolean;
   canReview?: boolean;
 }
 
@@ -34,7 +36,7 @@ export interface CatalogSelection {
 export interface CatalogDeletion {
   entry: CatalogEntry;
   path: string;
-  reason: "stack-inapplicable";
+  reason: "stack-inapplicable" | "documentation-disabled";
 }
 
 export interface CatalogDirectorySelection {
@@ -52,7 +54,7 @@ export interface CatalogExpansionPlan {
 export type BlueprintCatalog = Record<CatalogKind, CatalogEntry[]>;
 
 const catalogKinds: CatalogKind[] = ["agents", "instructions", "skills"];
-const allowedEntryFields = new Set(["path", "stacks", "canReview"]);
+const allowedEntryFields = new Set(["path", "stacks", "canReview", "requiresDocumentation"]);
 const requiredEntryFields = ["path", "stacks"] as const;
 const globCharacters = /[*?[\]{}]/;
 
@@ -145,6 +147,14 @@ export class BlueprintCatalogOperations {
             `Blueprint Catalog '${kind}.${key}.canReview' must be a boolean when supplied.`,
           );
         }
+        if (
+          Object.hasOwn(rawEntry, "requiresDocumentation") &&
+          typeof rawEntry.requiresDocumentation !== "boolean"
+        ) {
+          throw new Error(
+            `Blueprint Catalog '${kind}.${key}.requiresDocumentation' must be a boolean when supplied.`,
+          );
+        }
         for (const stack of rawEntry.stacks) {
           if (!Stacks.supported.includes(stack as (typeof Stacks.supported)[number])) {
             throw new Error(
@@ -160,6 +170,9 @@ export class BlueprintCatalogOperations {
           path,
           directory,
           stacks: rawEntry.stacks,
+          ...(typeof rawEntry.requiresDocumentation === "boolean"
+            ? { requiresDocumentation: rawEntry.requiresDocumentation }
+            : {}),
           ...(kind === "agents" && Object.hasOwn(rawEntry, "canReview")
             ? { canReview: rawEntry.canReview as boolean }
             : {}),
@@ -224,6 +237,7 @@ export class BlueprintCatalogOperations {
     kind: CatalogKind,
     sourceRoot: string,
     selectedStacks: string[],
+    documentationEnabled = true,
   ): Promise<CatalogExpansionPlan> {
     const selections: CatalogSelection[] = [];
     const deletions: CatalogDeletion[] = [];
@@ -280,6 +294,10 @@ export class BlueprintCatalogOperations {
         !entry.stacks.some((stack) => selectedStacks.includes(stack))
       ) {
         deletions.push({ entry, path: entry.path, reason: "stack-inapplicable" });
+        continue;
+      }
+      if (entry.requiresDocumentation && !documentationEnabled) {
+        deletions.push({ entry, path: entry.path, reason: "documentation-disabled" });
         continue;
       }
 

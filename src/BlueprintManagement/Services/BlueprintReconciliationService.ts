@@ -360,6 +360,15 @@ export class BlueprintReconciliationService extends Service {
     const outcomes: BlueprintOutcome[] = [];
     let hasBlueprints = false;
     const stacks = options.settings?.stacks ?? options.context?.stacks ?? [];
+    const settingsState = ProjectSettingsService.current(options.app);
+    if (settingsState.status === "invalid") {
+      throw new Error(
+        `Cannot select Blueprints from invalid Project Settings: ${settingsState.reason}`,
+      );
+    }
+    const documentationEnabled =
+      (options.settings ?? (settingsState.status === "valid" ? settingsState.data : undefined))
+        ?.documentation?.enabled !== false;
     const collections: {
       handler: BlueprintHandler;
       names: string[];
@@ -383,6 +392,7 @@ export class BlueprintReconciliationService extends Service {
       options.blueprintSourceRoot,
       stacks,
       options.mode,
+      documentationEnabled,
     );
     for (const handlerPlan of handlerPlans) {
       const { handler, selections, catalogDeletions } = handlerPlan;

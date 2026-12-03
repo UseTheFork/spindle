@@ -1,0 +1,7 @@
+# Documentation Setup
+
+Inspect the existing documentation files and framework configuration found during project exploration. Recommend settings that preserve established project conventions where possible, then ask the user to choose or confirm each setting. If no documentation framework or conventions exist, base the recommendation on the project's purpose and audience, and explain the choice. Read the [documentation settings options](documentation-settings.md) and show the description beside every preset.
+
+If documentation settings already exist, show them and recommend preserving them unless the user wants to change them. Before saving, summarize the complete `documentation` object, including `enabled: true`, and ask the user to approve it. Check `update.auto_commit` with `{{ computed.spindle_package_manager }} spindle settings get update.auto_commit` and explain that `spindle settings set` re-renders all Blueprints and may create a commit when auto-commit is enabled. After approval, serialize the complete `documentation` object as valid JSON and pass it as one argument to `{{ computed.spindle_package_manager }} spindle settings set documentation`. Do not set individual fields in separate commands.
+
+For `Other`, use framework-agnostic Markdown guidance and ask before relying on framework-specific syntax or features. After saving, run `{{ computed.spindle_package_manager }} spindle settings get documentation` and verify that the generated documentation skills contain the configured guidance.
