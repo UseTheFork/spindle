@@ -9,6 +9,20 @@ enabling `commit.scopes_enabled`. Each change runs the update workflow and
 overwrites selected catalog paths. Add `--json` before `settings` to receive
 structured output.
 
+Set `imports.skills` to project-root-relative paths to additional skill
+directories. Paths may point outside the project. During `init` and `update`,
+Spindle copies each directory to `.github/skills/` using its directory name.
+Each source needs a readable `SKILL.md`. Invalid sources are skipped with a
+warning; duplicate names and names reserved by Spindle Blueprints stop the
+operation. Copying replaces the entire destination, including local edits.
+Removing a path from the setting leaves the copied skill in place.
+Sources that overlap an import destination are skipped to avoid deleting a
+source during replacement.
+
+```sh
+spindle settings set imports.skills '["../shared-skills/review"]'
+```
+
 Agents can configure SDD worktrees the same way, using a JSON string for the
 directory and a JSON array for setup commands:
 

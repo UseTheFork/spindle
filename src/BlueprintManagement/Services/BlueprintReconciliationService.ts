@@ -11,6 +11,7 @@ import {
   type PlannedDeletionOperation,
   type PlannedMembershipCleanupOperation,
 } from "@spindle/BlueprintManagement/Reconciliation/BlueprintRemovalCoordinator";
+import { SkillImports } from "@spindle/BlueprintManagement/Reconciliation/SkillImports";
 import { InstallationService } from "@spindle/BlueprintManagement/Services/InstallationService";
 import { BlueprintFiles } from "@spindle/BlueprintManagement/Support/BlueprintFiles";
 import type {
@@ -369,6 +370,14 @@ export class BlueprintReconciliationService extends Service {
     const documentationEnabled =
       (options.settings ?? (settingsState.status === "valid" ? settingsState.data : undefined))
         ?.documentation?.enabled !== false;
+    const settings =
+      options.settings ?? (settingsState.status === "valid" ? settingsState.data : undefined);
+    const skillImports = await SkillImports.plan(
+      options.app.workspacePath(),
+      options.githubDirectory,
+      settings?.imports?.skills ?? [],
+    );
+    outcomes.push(...skillImports.warnings);
     const collections: {
       handler: BlueprintHandler;
       names: string[];
@@ -630,6 +639,11 @@ export class BlueprintReconciliationService extends Service {
           recordAppliedChange,
         )),
       );
+      for (const entry of skillImports.imports) {
+        const outcome = await SkillImports.copy(entry, options.githubDirectory);
+        outcomes.push(outcome);
+        if (outcome.status !== "skipped") recordAppliedChange(`copied Skill '${entry.name}'`);
+      }
       if (settingsWrite !== undefined) {
         try {
           await mkdir(options.app.workspacePath(".spindle"), { recursive: true });
