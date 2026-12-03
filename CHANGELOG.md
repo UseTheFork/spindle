@@ -1,5 +1,13 @@
 # @usethefork/spindle
 
+## 0.10.0
+
+### Minor Changes
+
+- [#26](https://github.com/UseTheFork/spindle/pull/26) [`4001088`](https://github.com/UseTheFork/spindle/commit/4001088080e37ed8011a59caa98a589555c37996) Thanks [@UseTheFork](https://github.com/UseTheFork)! - Add configurable documentation guidance, including an enabled setting and project-specific framework, structure, style, and Mermaid options.
+
+- [#26](https://github.com/UseTheFork/spindle/pull/26) [`baf3000`](https://github.com/UseTheFork/spindle/commit/baf30006b64995fe972805ff7fcefa064ea66483) Thanks [@UseTheFork](https://github.com/UseTheFork)! - Add support for importing project-selected skills during initialization and updates.
+
 ## 0.9.0
 
 ### Minor Changes
