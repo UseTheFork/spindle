@@ -57,6 +57,9 @@ export const blueprintCatalog: BlueprintCatalogDefinition = {
     grill: { path: "grill/", stacks: [] },
     "sdd-grill-design": { path: "sdd-grill-design/", stacks: [] },
     "grill-with-docs": { path: "grill-with-docs/", stacks: [] },
+    implement: { path: "implement/", stacks: [] },
+    "private-plan-implementation": { path: "private-plan-implementation/", stacks: [] },
+    "private-implement-step": { path: "private-implement-step/", stacks: [] },
     "sdd-implement-spec": { path: "sdd-implement-spec/", stacks: [] },
     "improve-codebase-architecture": {
       path: "improve-codebase-architecture/",

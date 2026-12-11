@@ -2,6 +2,7 @@ import { BlueprintManagementServiceProvider } from "@spindle/BlueprintManagement
 import { Cli } from "@spindle/Cli";
 import { Application } from "@spindle/Foundation/Application";
 import { ConsoleOutputService } from "@spindle/Foundation/ConsoleOutputService";
+import { ImplementationPlanningServiceProvider } from "@spindle/ImplementationPlanning/ImplementationPlanningServiceProvider";
 import { ProjectServiceProvider } from "@spindle/Project/ProjectServiceProvider";
 import { SettingsServiceProvider } from "@spindle/Settings/SettingsServiceProvider";
 import { SubagentDrivenDevelopmentServiceProvider } from "@spindle/SubagentDrivenDevelopment/SubagentDrivenDevelopmentServiceProvider";
@@ -26,6 +27,7 @@ export class SpindleExecutable {
         SettingsServiceProvider,
         ToolingServiceProvider,
         VsCodeIntegrationServiceProvider,
+        ImplementationPlanningServiceProvider,
         SubagentDrivenDevelopmentServiceProvider,
       ],
       output,
