@@ -1,5 +1,11 @@
 # @usethefork/spindle
 
+## 0.11.0
+
+### Minor Changes
+
+- [#28](https://github.com/UseTheFork/spindle/pull/28) [`b88e94b`](https://github.com/UseTheFork/spindle/commit/b88e94b096b7935dc3dea9fc19b5f65884913011) Thanks [@UseTheFork](https://github.com/UseTheFork)! - Add an implementation plan workflow for planning, approving, and committing work in the current checkout.
+
 ## 0.10.0
 
 ### Minor Changes
