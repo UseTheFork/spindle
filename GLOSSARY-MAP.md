@@ -13,6 +13,8 @@
   Settings and Spindle-managed VS Code Settings.
 - [Subagent-driven development](src/SubagentDrivenDevelopment/GLOSSARY.md):
   features, tickets, assignments, findings, evidence, and delivery.
+- [Implementation planning](src/ImplementationPlanning/GLOSSARY.md): implementation
+  plans and their ordered steps.
 - [SDD target workflow](docs/product/sdd/workflow.md): target design for the SDD rebuild:
   work graph, parallel dispatch, integration, reviews and delivery.
 - [Git](src/Git/GLOSSARY.md): repositories, working trees, index, and commits.

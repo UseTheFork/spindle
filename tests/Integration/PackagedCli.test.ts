@@ -76,6 +76,42 @@ function makeGitWorkspace(directory: string) {
   return { git };
 }
 
+test("packaged CLI installs and starts the implementation workflow", () => {
+  const cli = packagedCli();
+  const workspace = tempDirectory("spindle-packaged-implement-");
+  const { git } = makeGitWorkspace(workspace);
+  const initialized = cli.run(workspace, [
+    "init",
+    "--stack",
+    "python",
+    "--spindle-package-manager",
+    "pnpm",
+  ]);
+  expect(initialized.status, initialized.stderr).toBe(0);
+  expect(
+    matter(readFileSync(join(workspace, ".github/skills/implement/SKILL.md"), "utf8")).data[
+      "user-invocable"
+    ],
+  ).toBe(true);
+  git("add", ".");
+  git("commit", "-qm", "Initialize");
+  git("switch", "-qc", "implement/packaged");
+  const created = cli.run(workspace, [
+    "--json",
+    "implement",
+    "create",
+    "--slug",
+    "packaged",
+    "--summary",
+    "Packaged workflow",
+  ]);
+  expect(created.status, created.stderr).toBe(0);
+  expect(JSON.parse(created.stdout).data).toMatchObject({
+    slug: "packaged",
+    phase: "draft",
+  });
+});
+
 test("published tarball supplies assets for initialization and SDD documents", () => {
   const directory = makeTempDirSync("spindle-packed-tarball-");
   execFileSync("pnpm", ["pack", "--pack-destination", directory], { cwd: checkout });

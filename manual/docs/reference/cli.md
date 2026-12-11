@@ -14,18 +14,19 @@ Run `spindle --help` for the top-level command list. Run `spindle <command> --he
 
 Spindle's CLI supports its Agents and Skills. Users typically run `init` to set up a repository and `update` to refresh it; Agents and Skills commonly use the other command groups as part of their workflows.
 
-| Command            | Purpose                                                         |
-| ------------------ | --------------------------------------------------------------- |
-| `spindle init`     | Install selected Blueprints and initialize project guidance.    |
-| `spindle update`   | Refresh installed Blueprints and project guidance.              |
-| `spindle settings` | Inspect and change project settings as part of agent workflows. |
-| `spindle tool`     | Maintain verified project commands that agents can use.         |
+| Command             | Purpose                                                         |
+| ------------------- | --------------------------------------------------------------- |
+| `spindle init`      | Install selected Blueprints and initialize project guidance.    |
+| `spindle update`    | Refresh installed Blueprints and project guidance.              |
+| `spindle settings`  | Inspect and change project settings as part of agent workflows. |
+| `spindle tool`      | Maintain verified project commands that agents can use.         |
+| `spindle implement` | Manage an implementation plan and its approval state.           |
 
-For procedures, see [Install and update Blueprints](../guides/blueprints.md), [Configure project settings](../guides/settings.md), [Provide project commands to agents](../guides/tooling.md), and [Use SDD workspaces](../guides/sdd-workspaces.md).
+For procedures, see [Install and update Blueprints](../guides/blueprints.md), [Configure project settings](../guides/settings.md), [Provide project commands to agents](../guides/tooling.md), [Implement work with a plan](../guides/implement-work.md), and [Use SDD workspaces](../guides/sdd-workspaces.md).
 
 ## Git workspace
 
-The `init`, `update`, `settings`, `tool`, and `sdd` commands require the current directory to be inside a Git working tree. Spindle uses the Git root as the project root, including when you run a command from a nested directory. It does not use the current directory when it cannot find a Git root.
+The `init`, `update`, `settings`, `tool`, `implement`, and `sdd` commands require the current directory to be inside a Git working tree. Spindle uses the Git root as the project root, including when you run a command from a nested directory. It does not use the current directory when it cannot find a Git root.
 
 ## Global options
 
