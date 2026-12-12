@@ -82,6 +82,11 @@ export const blueprintCatalog: BlueprintCatalogDefinition = {
       stacks: [],
       requiresDocumentation: true,
     },
+    "private-workflow-documentation": {
+      path: "private-workflow-documentation/",
+      stacks: [],
+      requiresDocumentation: true,
+    },
     "private-prototype": { path: "private-prototype/", stacks: [] },
     "private-retrospective": { path: "private-retrospective/", stacks: [] },
     "private-testing-agent-guidance": {
