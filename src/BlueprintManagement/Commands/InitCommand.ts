@@ -196,6 +196,10 @@ Run \`spindle --version\` to print the installed version.
           existing.status === "valid" ? existing.data.commit : undefined,
         )
       : ((existing.status === "valid" ? existing.data.commit : undefined) ?? defaultCommitSettings);
+    const currentVsCode = existing.status === "valid" ? existing.data.vscode.enabled : false;
+    const vscodeEnabled = interactive
+      ? await SettingsPrompts.promptVsCodeIntegration(currentVsCode)
+      : currentVsCode;
 
     const settings: ProjectSettingsData = projectSettingsSchema.parse({
       ...(existing.status === "valid" ? existing.data : {}),
@@ -203,6 +207,7 @@ Run \`spindle --version\` to print the installed version.
       stacks,
       spindle_package_manager: spindlePackageManager,
       commit,
+      vscode: { enabled: vscodeEnabled },
       documentation: (existing.status === "valid" ? existing.data.documentation : undefined) ?? {
         enabled: true,
       },

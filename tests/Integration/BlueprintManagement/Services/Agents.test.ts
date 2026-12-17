@@ -2,16 +2,14 @@ import { lstat, mkdir, readFile, readdir, rm, symlink, writeFile } from "node:fs
 import { createServer } from "node:net";
 import { dirname, join } from "node:path";
 
-import { expect, test } from "vitest";
-
 import type { BlueprintCatalogDefinition } from "@spindle/BlueprintManagement/Catalog/BlueprintCatalogOperations";
-
 import { writeCatalogFixture } from "@test/Helpers/CatalogFixtures";
 import {
   runCliWithFixtureCatalog as runCli,
   runCliInteractiveWithFixtureCatalog as runCliInteractive,
 } from "@test/Helpers/Cli";
 import { makeTempDir, repoRoot } from "@test/Helpers/TemporaryDirectories";
+import { expect, test } from "vitest";
 
 async function createProject(prefix: string) {
   const project = await makeTempDir(prefix);
@@ -217,6 +215,7 @@ test(
           { trigger: "Allow commit message bodies?", input: "\r" },
           { trigger: "Maximum commit title length", input: "\r" },
           { trigger: "Require commit scopes?", input: "\r" },
+          { trigger: "Let Spindle manage VS Code integration?", input: "\r" },
           { trigger: "Allow breaking-change notation?", input: "\r" },
           { trigger: "What should happen?", input: "\r" },
         ],

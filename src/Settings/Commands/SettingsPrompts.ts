@@ -1,5 +1,4 @@
 import { cancel, confirm, isCancel, multiselect, select, text } from "@clack/prompts";
-
 import {
   defaultCommitSettings,
   commitSettingsSchema,
@@ -17,6 +16,16 @@ export class SettingsPrompts {
       throw new Error("Cancelled by user.");
     }
     return value as T;
+  }
+
+  public static async promptVsCodeIntegration(initial: boolean): Promise<boolean> {
+    return SettingsPrompts.answer<boolean>(
+      await confirm({
+        message:
+          "Let Spindle manage VS Code integration? This replaces managed VS Code settings, the commit-message instruction array, and .github/copilot/commit-message-style.md.",
+        initialValue: initial,
+      }),
+    );
   }
 
   public static async promptCommitSettings(

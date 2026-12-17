@@ -9,6 +9,7 @@ Spindle creates and manages repository-specific GitHub Copilot Agents, Instructi
 ## Initialize Blueprints
 
 Run `spindle init` in a Git repository and follow the prompts to select stacks and resolve any Blueprint conflicts.
+Interactive init also asks whether Spindle should manage VS Code integration. For a new project, the default is No. Enabling it replaces managed VS Code settings, the commit-message instruction array, and `.github/copilot/commit-message-style.md`. Non-interactive init preserves an existing choice or defaults to disabled.
 
 ```sh
 spindle init
