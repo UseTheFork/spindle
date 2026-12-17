@@ -30,7 +30,8 @@ flowchart TD
     G -- No --> J[Create or verify constitution]
     H --> J
     J --> K[Configure documentation settings]
-    K --> I[Report setup outcome]
+    K --> L[Update Spindle Blueprints]
+    L --> I[Report setup outcome]
 ```
 
 ### B. Explore the project and its conventions
@@ -80,17 +81,23 @@ Record this requirement before continuing: `{{ computed.spindle_package_manager 
 ### K. Configure documentation settings
 
 {% if computed.documentation_enabled == "false" %}
-Documentation guidance is disabled. Skip this section and select I.
+Documentation guidance is disabled. Skip this section and select L.
 {% else %}
 Load and follow the `private-ref-documentation-style` skill and its documentation setup reference. Supply the existing documentation files and framework configuration found in B.
 
-**Complete when:** the user-approved documentation settings are saved as one Project Settings group, the rendered guidance reflects those settings, and any unsupported rendering capability is reported, selecting I.
+**Complete when:** the user-approved documentation settings are saved as one Project Settings group, the rendered guidance reflects those settings, and any unsupported rendering capability is reported, selecting L.
 {% endif %}
 
 When this section is completed or is skipped because guidance is disabled, record `{{ computed.spindle_package_manager }} spindle settings set setup.documentation true`.
 
+### L. Update Spindle Blueprints
+
+Run `{{ computed.spindle_package_manager }} spindle update` to refresh the project's Blueprints. This may create a commit when `update.auto_commit` is enabled.
+
+**Complete when:** the update succeeds, selecting I.
+
 ### I. Report setup outcome
 
-Summarize tooling changes applied or declined, documentation settings applied or left unconfigured, guide verification, domain documentation populated or skipped with the reason, and the constitution created or preserved. Identify unresolved questions or blockers without claiming they are complete.
+Summarize tooling changes applied or declined, documentation settings applied or left unconfigured, guide verification, domain documentation populated or skipped with the reason, the constitution created or preserved, and the Spindle update outcome. Identify unresolved questions or blockers without claiming they are complete.
 
 **Complete when:** the user has an accurate setup outcome and any remaining actions.
