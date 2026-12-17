@@ -5,8 +5,10 @@ argument-hint: "[spec.md path]"
 disable-model-invocation: true
 metadata:
   spindle:
-    version: 2.1.1
+    version: 2.1.2
 ---
+
+{{ computed.project_setup_required }}
 
 # Plan SDD Tickets and Tasks
 

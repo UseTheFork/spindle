@@ -74,6 +74,33 @@ test("update settings have opt-in defaults and accept a custom message", () => {
   expect(custom.data.update).toEqual({ auto_commit: true, commit_message: "refresh" });
 });
 
+test("setup completion defaults to incomplete and accepts individual checkpoints", () => {
+  const defaults = ProjectSettingsService.parse('{"stacks":[]}');
+  expect(defaults.status).toBe("valid");
+  if (defaults.status !== "valid") throw new Error("Expected valid state");
+  expect(defaults.data.setup).toBeUndefined();
+
+  const partial = ProjectSettingsService.parse(
+    JSON.stringify({
+      stacks: [],
+      setup: {
+        conventions: true,
+        tooling: true,
+        glossary: true,
+      },
+    }),
+  );
+  expect(partial.status).toBe("valid");
+  if (partial.status !== "valid") throw new Error("Expected valid state");
+  expect(partial.data.setup).toEqual({
+    conventions: true,
+    tooling: true,
+    glossary: true,
+    constitution: false,
+    documentation: false,
+  });
+});
+
 test("model profiles default to enabled ordered lists and accept profile overrides", () => {
   const defaults = ProjectSettingsService.parse('{"stacks":[]}');
   expect(defaults.status).toBe("valid");

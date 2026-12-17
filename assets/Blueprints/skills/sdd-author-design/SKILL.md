@@ -5,8 +5,10 @@ disable-model-invocation: true
 user-invocable: true
 metadata:
   spindle:
-    version: 2.3.1
+    version: 2.3.2
 ---
+
+{{ computed.project_setup_required }}
 
 # Author an SDD Design
 

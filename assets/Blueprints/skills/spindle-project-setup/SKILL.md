@@ -41,17 +41,23 @@ Also inspect the source to determine whether this is an existing project: it con
 
 **Complete when:** relevant project guidance and decisions are reviewed with cited paths, each candidate command selected for the guide has a verified invocation and a clear documentation section, and the existing-project classification is established, selecting C.
 
+Record this requirement before continuing: `{{ computed.spindle_package_manager }} spindle settings set setup.conventions true`.
+
 ### C. Update and verify tooling
 
 Load and follow the `spindle-tooling-update` skill. Supply the verified candidate commands and relevant configuration paths found in B as explicit context, and request a full registry comparison for initial setup. That skill owns the proposal, explicit approval, revision loop, `{{ computed.spindle_package_manager }} spindle tool` registry mutations, and generated-guide verification; do not duplicate or bypass its approval gate.
 
 **Complete when:** the delegated workflow has returned with the registry and guide verified, selecting G. If approval is pending, wait; if it reports failures or discrepancies, report the blocker and stop rather than claiming setup is complete.
 
+Record this requirement before continuing: `{{ computed.spindle_package_manager }} spindle settings set setup.tooling true`.
+
 ### G. Existing project?
 
 Use the classification established in B. Only an existing project with substantive application or library code proceeds to domain modeling. A new project containing only scaffold files or manifests skips it; do not create empty glossary files or invent a domain model.
 
 **Complete when:** an existing project selects H or a new project selects J.
+
+For a new project, record the glossary requirement as not applicable before continuing: `{{ computed.spindle_package_manager }} spindle settings set setup.glossary true`.
 
 ### H. Populate domain glossaries
 
@@ -61,11 +67,15 @@ For a single context, populate or refine the root `GLOSSARY.md`. For multiple co
 
 **Complete when:** resolved domain terms are recorded in the appropriate glossaries, multiple established contexts are mapped with valid links, and any unresolved questions are explicitly identified, selecting J.
 
+Record this requirement before continuing: `{{ computed.spindle_package_manager }} spindle settings set setup.glossary true`.
+
 ### J. Create or verify constitution
 
 Load and follow the `spindle-constitution` skill for every project. Supply the relevant project instructions, domain guidance, and architectural decisions reviewed in B and H. Complete an unratified scaffold or preserve an existing ratified constitution. Do not copy its principles into this workflow or bypass its approval and synchronization rules.
 
 **Complete when:** the constitution skill reports the file ratified or preserved, and any unresolved conflict or follow-up is explicit, selecting K.
+
+Record this requirement before continuing: `{{ computed.spindle_package_manager }} spindle settings set setup.constitution true`.
 
 ### K. Configure documentation settings
 
@@ -76,6 +86,8 @@ Load and follow the `private-ref-documentation-style` skill and its documentatio
 
 **Complete when:** the user-approved documentation settings are saved as one Project Settings group, the rendered guidance reflects those settings, and any unsupported rendering capability is reported, selecting I.
 {% endif %}
+
+When this section is completed or is skipped because guidance is disabled, record `{{ computed.spindle_package_manager }} spindle settings set setup.documentation true`.
 
 ### I. Report setup outcome
 

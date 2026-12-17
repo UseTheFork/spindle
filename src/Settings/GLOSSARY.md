@@ -26,3 +26,8 @@ _Avoid_: Tier, model tier
 **Commit settings**:
 Project Settings that control the Conventional Commits guidance rendered
 into a public Reference Skill.
+
+**Project setup completion**:
+The state recorded by the project setup workflow when conventions, tooling,
+domain glossaries, constitution, and documentation setup are satisfied or
+legitimately not applicable.

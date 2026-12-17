@@ -7,6 +7,8 @@ metadata:
     version: 1.0.4
 ---
 
+{{ computed.project_setup_required }}
+
 Stress-test the user's proposal until its decisions are explicit and you share an understanding. Treat dependent decisions as a **design tree**.
 
 ## Interview rounds

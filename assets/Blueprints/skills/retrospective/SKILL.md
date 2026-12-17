@@ -4,8 +4,10 @@ description: "Assess a coding session and apply individually approved improvemen
 disable-model-invocation: true
 metadata:
   spindle:
-    version: 1.1.2
+    version: 1.1.3
 ---
+
+{{ computed.project_setup_required }}
 
 Assess the selected coding session and help the maintainer improve future runs.
 

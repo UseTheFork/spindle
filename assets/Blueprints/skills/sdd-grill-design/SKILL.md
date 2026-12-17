@@ -6,8 +6,10 @@ disable-model-invocation: true
 user-invocable: true
 metadata:
   spindle:
-    version: 1.1.0
+    version: 1.1.1
 ---
+
+{{ computed.project_setup_required }}
 
 Challenge and refine an existing design through an interview, keeping the selected design as the source of truth. A feature design is optional, but when present it precedes the spec and tickets.
 

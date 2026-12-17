@@ -9,6 +9,7 @@ import {
   projectSettingsSchema,
 } from "@spindle/Settings/Models/ProjectSettings";
 import { sddSettingsSchema } from "@spindle/Settings/Models/SddSettings";
+import { setupSettingsSchema } from "@spindle/Settings/Models/SetupSettings";
 import { updateSettingsSchema } from "@spindle/Settings/Models/UpdateSettings";
 import { vsCodeSettingsSchema } from "@spindle/Settings/Models/VsCodeSettings";
 import {
@@ -22,6 +23,7 @@ const keys = new Set([
   ...Object.keys(projectSettingsSchema.shape).filter((key) => key !== "$schema"),
   ...Object.keys(commitSettingsSchema.shape).map((field) => `commit.${field}`),
   ...Object.keys(documentationSettingsSchema.shape).map((field) => `documentation.${field}`),
+  ...Object.keys(setupSettingsSchema.shape).map((field) => `setup.${field}`),
   ...Object.keys(importsSettingsSchema.shape).map((field) => `imports.${field}`),
   ...Object.keys(sddSettingsSchema.shape).map((field) => `sdd.${field}`),
   ...Object.keys(updateSettingsSchema.shape).map((field) => `update.${field}`),

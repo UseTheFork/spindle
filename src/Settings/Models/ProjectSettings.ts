@@ -11,6 +11,7 @@ import {
   modelsSettingsSchema,
 } from "@spindle/Settings/Models/ModelSettings";
 import { sddSettingsSchema } from "@spindle/Settings/Models/SddSettings";
+import { setupSettingsSchema } from "@spindle/Settings/Models/SetupSettings";
 import {
   defaultUpdateSettings,
   updateSettingsSchema,
@@ -82,6 +83,7 @@ export const projectSettingsSchema = z.looseObject({
   documentation: documentationSettingsSchema
     .optional()
     .describe("Project documentation framework, structure, and editorial settings."),
+  setup: setupSettingsSchema.optional().describe("Project setup workflow completion checkpoints."),
   imports: importsSettingsSchema
     .optional()
     .describe("Additional content to copy into the project."),
