@@ -1,5 +1,13 @@
 # @usethefork/spindle
 
+## 0.12.0
+
+### Minor Changes
+
+- [#30](https://github.com/UseTheFork/spindle/pull/30) [`e4b3c9e`](https://github.com/UseTheFork/spindle/commit/e4b3c9eb5d4352ed899e208179cce07d379cd93b) Thanks [@UseTheFork](https://github.com/UseTheFork)! - Track project setup progress and display a setup-required warning in supported workflows.
+
+- [#30](https://github.com/UseTheFork/spindle/pull/30) [`0643e3e`](https://github.com/UseTheFork/spindle/commit/0643e3ebc46c251f0c2e6c102a75ffb67f1eed88) Thanks [@UseTheFork](https://github.com/UseTheFork)! - Ask users whether to enable VS Code integration during interactive initialization.
+
 ## 0.11.0
 
 ### Minor Changes
