@@ -8,6 +8,9 @@ metadata:
     version: 1.0.1
 ---
 
+# STOP: Project setup required
+Do not proceed with, inspect, assess, or edit documentation until project setup is complete. Tell the user to use the `/spindle-project-setup` skill.
+
 Before acting, read and understand each required skill:
 
 - **REQUIRED:** `grill`

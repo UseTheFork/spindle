@@ -6,8 +6,11 @@ disable-model-invocation: true
 user-invocable: true
 metadata:
   spindle:
-    version: 1.1.0
+    version: 1.1.1
 ---
+
+# STOP: Project setup required
+Do not proceed with, inspect, assess, or edit documentation until project setup is complete. Tell the user to use the `/spindle-project-setup` skill.
 
 Challenge and refine an existing design through an interview, keeping the selected design as the source of truth. A feature design is optional, but when present it precedes the spec and tickets.
 

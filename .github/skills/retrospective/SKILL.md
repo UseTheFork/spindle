@@ -4,8 +4,11 @@ description: "Assess a coding session and apply individually approved improvemen
 disable-model-invocation: true
 metadata:
   spindle:
-    version: 1.1.2
+    version: 1.1.3
 ---
+
+# STOP: Project setup required
+Do not proceed with, inspect, assess, or edit documentation until project setup is complete. Tell the user to use the `/spindle-project-setup` skill.
 
 Assess the selected coding session and help the maintainer improve future runs.
 

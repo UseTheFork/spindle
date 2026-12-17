@@ -7,6 +7,9 @@ metadata:
     version: 1.0.4
 ---
 
+# STOP: Project setup required
+Do not proceed with, inspect, assess, or edit documentation until project setup is complete. Tell the user to use the `/spindle-project-setup` skill.
+
 Stress-test the user's proposal until its decisions are explicit and you share an understanding. Treat dependent decisions as a **design tree**.
 
 ## Interview rounds
