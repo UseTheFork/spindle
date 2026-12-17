@@ -261,8 +261,9 @@ test(
         { trigger: "Allow commit message bodies?", input: "y\r" },
         { trigger: "Maximum commit title length", input: "\r" },
         { trigger: "Require commit scopes?", input: "y\r" },
-        { trigger: "Allowed scopes", input: "api, ui\r" },
+        { trigger: "Select allowed commit scopes", input: ` ${"\u001b[B".repeat(9)} \r` },
         { trigger: "Allow breaking-change notation?", input: "y\r" },
+        { trigger: "Let Spindle manage VS Code integration?", input: "\r" },
       ],
     );
     expect(result.status, result.stdout + result.stderr).toBe(0);
@@ -274,6 +275,81 @@ test(
       allowed_scopes: ["api", "ui"],
       allow_breaking_changes: true,
     });
+  },
+);
+
+test(
+  "interactive init accepts custom scopes and requests a suitable title limit",
+  { skip: process.platform !== "linux" },
+  async () => {
+    const project = await makeTempDir("spindle-settings-custom-scopes-");
+    await mkdir(join(project, ".spindle"));
+    await writeFile(
+      join(project, ".spindle/config.json"),
+      JSON.stringify({ stacks: [], commit: { title_max_length: 14 } }),
+    );
+    const result = await runCliInteractive(
+      project,
+      ["init", "--stack", "python", "--spindle-package-manager", "pnpm"],
+      process.env.PATH ?? "",
+      [
+        { trigger: "Allow commit message bodies?", input: "\r" },
+        { trigger: "Allow breaking-change notation?", input: "\r" },
+        { trigger: "Maximum commit title length", input: "\r" },
+        { trigger: "Require commit scopes?", input: "y\r" },
+        { trigger: "Select allowed commit scopes", input: `${"\u001b[B".repeat(10)} \r` },
+        { trigger: "Custom scopes", input: "bad scope\r" },
+        {
+          trigger: "Enter distinct lowercase kebab-case scopes.",
+          input: `${"\u007f".repeat(9)}billing-api\r`,
+        },
+        {
+          trigger: "Maximum commit title length for selected scopes",
+          input: "\u007f\u007f20\r",
+        },
+        { trigger: "Enter an integer of at least 24.", input: "\u007f\u007f24\r" },
+        { trigger: "Let Spindle manage VS Code integration?", input: "\r" },
+      ],
+    );
+    expect(result.status, result.stdout + result.stderr).toBe(0);
+    const config = JSON.parse(await readFile(join(project, ".spindle/config.json"), "utf8"));
+    expect(config.commit).toMatchObject({
+      scopes_enabled: true,
+      allowed_scopes: ["billing-api"],
+      title_max_length: 24,
+    });
+  },
+);
+
+test(
+  "interactive init retains previously configured custom scopes",
+  { skip: process.platform !== "linux" },
+  async () => {
+    const project = await makeTempDir("spindle-settings-existing-scopes-");
+    await mkdir(join(project, ".spindle"));
+    await writeFile(
+      join(project, ".spindle/config.json"),
+      JSON.stringify({
+        stacks: [],
+        commit: { scopes_enabled: true, allowed_scopes: ["legacy-service"] },
+      }),
+    );
+    const result = await runCliInteractive(
+      project,
+      ["init", "--stack", "python", "--spindle-package-manager", "pnpm"],
+      process.env.PATH ?? "",
+      [
+        { trigger: "Allow commit message bodies?", input: "\r" },
+        { trigger: "Allow breaking-change notation?", input: "\r" },
+        { trigger: "Maximum commit title length", input: "\r" },
+        { trigger: "Require commit scopes?", input: "\r" },
+        { trigger: "Select allowed commit scopes", input: "\r" },
+        { trigger: "Let Spindle manage VS Code integration?", input: "\r" },
+      ],
+    );
+    expect(result.status, result.stdout + result.stderr).toBe(0);
+    const config = JSON.parse(await readFile(join(project, ".spindle/config.json"), "utf8"));
+    expect(config.commit.allowed_scopes).toEqual(["legacy-service"]);
   },
 );
 

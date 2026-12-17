@@ -5,8 +5,11 @@ disable-model-invocation: true
 user-invocable: true
 metadata:
   spindle:
-    version: 2.3.1
+    version: 2.3.2
 ---
+
+# STOP: Project setup required
+Do not proceed with, inspect, assess, or edit documentation until project setup is complete. Tell the user to use the `/spindle-project-setup` skill.
 
 # Author an SDD Design
 

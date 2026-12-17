@@ -1,9 +1,8 @@
-import { expect, test } from "vitest";
-
 import { Application } from "@spindle/Foundation/Application";
 import { computedVariableProviders } from "@spindle/TemplateRendering/Computed/ComputedVariableProviders";
 import { ResolveRenderContext } from "@spindle/TemplateRendering/Computed/ResolveRenderContext";
 import { RenderText } from "@spindle/TemplateRendering/Rendering/RenderText";
+import { expect, test } from "vitest";
 
 const context = {
   stacks: ["python", "typescript"],
@@ -33,6 +32,58 @@ test("workflow step guidance is available as a computed value", () => {
     "Before acting on each node, announce `Step <node ID> - <node label>`. Announce resumed steps and loop re-entries. After each decision, state its result and selected branch before entering the next node. Select the mode from the calling context before entering A.",
   );
   expect(RenderText.render("{{ computed.workflow_step_guidance }}", resolved)).toBe(guidance);
+});
+
+test("project setup required is displayed until every setup checkpoint is complete", () => {
+  const app = new Application({ basePath: "/project" });
+  app.instance("settings.project", {
+    status: "valid",
+    data: {
+      stacks: [],
+      setup: {
+        conventions: true,
+        tooling: true,
+        glossary: true,
+        constitution: true,
+        documentation: false,
+      },
+    },
+  });
+
+  const incomplete = ResolveRenderContext.resolve(
+    app,
+    {},
+    { project_setup_required: computedVariableProviders.project_setup_required },
+  );
+  expect(incomplete.computed.project_setup_required).toContain("# STOP: Project setup required");
+  expect(incomplete.computed.project_setup_required).toContain(
+    "Tell the user to use the `/spindle-project-setup` skill",
+  );
+
+  const boundState = app.value("settings.project");
+  expect(typeof boundState).toBe("object");
+  if (typeof boundState !== "object" || boundState === null) {
+    throw new Error("Expected Project Settings state.");
+  }
+  Object.assign(boundState, {
+    status: "valid",
+    data: {
+      stacks: [],
+      setup: {
+        conventions: true,
+        tooling: true,
+        glossary: true,
+        constitution: true,
+        documentation: true,
+      },
+    },
+  });
+  const complete = ResolveRenderContext.resolve(
+    app,
+    {},
+    { project_setup_required: computedVariableProviders.project_setup_required },
+  );
+  expect(complete.computed.project_setup_required).toBe("");
 });
 
 test("Nunjucks raw blocks preserve literal Nunjucks-like placeholders", () => {

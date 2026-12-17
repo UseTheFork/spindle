@@ -5,8 +5,10 @@ argument-hint: "[design file path]"
 disable-model-invocation: true
 metadata:
   spindle:
-    version: 2.2.0
+    version: 2.2.1
 ---
+
+{{ computed.project_setup_required }}
 
 # To Spec
 

@@ -7,6 +7,7 @@ import { DocumentationGuidanceProvider } from "@spindle/TemplateRendering/Comput
 import { FastModelProfileProvider } from "@spindle/TemplateRendering/Computed/Providers/FastModelProfileProvider";
 import { PrivateSkillDescriptionProvider } from "@spindle/TemplateRendering/Computed/Providers/PrivateSkillDescriptionProvider";
 import { ProjectGuidanceProvider } from "@spindle/TemplateRendering/Computed/Providers/ProjectGuidanceProvider";
+import { ProjectSetupRequiredProvider } from "@spindle/TemplateRendering/Computed/Providers/ProjectSetupRequiredProvider";
 import { SkillUsageProvider } from "@spindle/TemplateRendering/Computed/Providers/SkillUsageProvider";
 import { SpindlePackageManagerProvider } from "@spindle/TemplateRendering/Computed/Providers/SpindlePackageManagerProvider";
 import { SubworkflowStepGuidanceProvider } from "@spindle/TemplateRendering/Computed/Providers/SubworkflowStepGuidanceProvider";
@@ -21,6 +22,7 @@ export const computedVariableProviders = {
   model_fast: FastModelProfileProvider,
   private_skill_description: PrivateSkillDescriptionProvider,
   project_guidance: ProjectGuidanceProvider,
+  project_setup_required: ProjectSetupRequiredProvider,
   skill_usage: SkillUsageProvider,
   spindle_package_manager: SpindlePackageManagerProvider,
   subworkflow_step_guidance: SubworkflowStepGuidanceProvider,

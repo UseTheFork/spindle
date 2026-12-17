@@ -1,5 +1,4 @@
 import { cancel, confirm, isCancel, multiselect, select, text } from "@clack/prompts";
-
 import {
   defaultCommitSettings,
   commitSettingsSchema,
@@ -10,6 +9,19 @@ import { Stacks } from "@spindle/Support/Stacks";
 import { BuiltInTooling } from "@spindle/Tooling/Models/BuiltInTooling";
 import type { ToolingEntry } from "@spindle/Tooling/Models/ToolingEntry";
 
+const suggestedCommitScopes = [
+  "api",
+  "auth",
+  "cli",
+  "config",
+  "core",
+  "db",
+  "deps",
+  "docs",
+  "test",
+  "ui",
+];
+
 export class SettingsPrompts {
   private static answer<T>(value: T | symbol): T {
     if (typeof value === "symbol" && isCancel(value)) {
@@ -17,6 +29,16 @@ export class SettingsPrompts {
       throw new Error("Cancelled by user.");
     }
     return value as T;
+  }
+
+  public static async promptVsCodeIntegration(initial: boolean): Promise<boolean> {
+    return SettingsPrompts.answer<boolean>(
+      await confirm({
+        message:
+          "Let Spindle manage VS Code integration? This replaces managed VS Code settings, the commit-message instruction array, and .github/copilot/commit-message-style.md.",
+        initialValue: initial,
+      }),
+    );
   }
 
   public static async promptCommitSettings(
@@ -32,7 +54,7 @@ export class SettingsPrompts {
       }),
     );
     const minimumLength = allow_breaking_changes ? 12 : 11;
-    const title = SettingsPrompts.answer<string>(
+    let title = SettingsPrompts.answer<string>(
       await text({
         message: "Maximum commit title length",
         initialValue: String(initial.title_max_length),
@@ -53,25 +75,69 @@ export class SettingsPrompts {
     );
     let allowed_scopes = initial.allowed_scopes;
     if (scopes_enabled) {
-      const scopes = SettingsPrompts.answer<string>(
-        await text({
-          message: "Allowed scopes (comma-separated lowercase kebab-case)",
-          initialValue: initial.allowed_scopes.join(", "),
-          validate: (value) => {
-            const proposed = (value ?? "").split(",").map((scope) => scope.trim());
-            return commitSettingsSchema.safeParse({
-              ...initial,
-              allow_breaking_changes,
-              title_max_length: Number(title),
-              scopes_enabled: true,
-              allowed_scopes: proposed,
-            }).success
-              ? undefined
-              : "Enter distinct lowercase kebab-case scopes that fit within the title limit.";
-          },
+      const addCustom: unique symbol = Symbol("add-custom-scopes");
+      const options = [...new Set([...suggestedCommitScopes, ...initial.allowed_scopes])];
+      const selected = SettingsPrompts.answer<Array<string | typeof addCustom>>(
+        await multiselect<string | typeof addCustom>({
+          message: "Select allowed commit scopes",
+          options: [
+            ...options.map((scope) => ({ value: scope, label: scope })),
+            { value: addCustom, label: "Add custom scopes" },
+          ],
+          initialValues: initial.allowed_scopes,
+          required: true,
         }),
       );
-      allowed_scopes = scopes.split(",").map((scope) => scope.trim());
+      allowed_scopes = selected.filter((scope): scope is string => typeof scope === "string");
+      if (selected.includes(addCustom)) {
+        const custom = SettingsPrompts.answer<string>(
+          await text({
+            message: "Custom scopes (comma-separated lowercase kebab-case)",
+            validate: (value) => {
+              const proposed = [
+                ...allowed_scopes,
+                ...(value ?? "").split(",").map((scope) => scope.trim()),
+              ];
+              return commitSettingsSchema.safeParse({
+                ...initial,
+                allow_breaking_changes,
+                title_max_length: Math.max(
+                  Number(title),
+                  ...proposed.map((scope) => scope.length + 13 + Number(allow_breaking_changes)),
+                ),
+                scopes_enabled: true,
+                allowed_scopes: proposed,
+              }).success
+                ? undefined
+                : "Enter distinct lowercase kebab-case scopes.";
+            },
+          }),
+        );
+        allowed_scopes = [...allowed_scopes, ...custom.split(",").map((scope) => scope.trim())];
+      }
+      const minimumScopedLength =
+        Math.max(...allowed_scopes.map((scope) => scope.length)) +
+        13 +
+        Number(allow_breaking_changes);
+      if (Number(title) < minimumScopedLength) {
+        title = SettingsPrompts.answer<string>(
+          await text({
+            message: "Maximum commit title length for selected scopes",
+            initialValue: String(minimumScopedLength),
+            validate: (value) =>
+              /^[1-9]\d*$/.test(value ?? "") &&
+              commitSettingsSchema.safeParse({
+                ...initial,
+                allow_breaking_changes,
+                title_max_length: Number(value),
+                scopes_enabled: true,
+                allowed_scopes,
+              }).success
+                ? undefined
+                : `Enter an integer of at least ${minimumScopedLength}.`,
+          }),
+        );
+      }
     }
     return {
       ...initial,

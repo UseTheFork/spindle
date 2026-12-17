@@ -5,8 +5,10 @@ disable-model-invocation: true
 user-invocable: true
 metadata:
   spindle:
-    version: 1.0.0
+    version: 1.0.1
 ---
+
+{{ computed.project_setup_required }}
 
 # Implement
 

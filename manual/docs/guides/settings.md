@@ -8,6 +8,8 @@ Project Settings control Spindle behavior for one Git repository. Spindle stores
 
 Agents and Skills use the settings commands as part of project workflows. During initial setup, use the `General` agent and `/spindle-project-setup` Skill to configure documentation settings. The command examples below are also useful when you need to inspect settings directly.
 
+When you enable commit scopes in interactive setup, select from the suggested scopes or add your own. The scopes must fit the commit title length; setup prompts you to increase the limit if needed.
+
 ## List and read settings
 
 List setting keys, types, descriptions, defaults, and constraints:
@@ -42,6 +44,6 @@ Check the setting's type and constraints with `spindle settings list` before cha
 
 ## VS Code integration
 
-VS Code integration is disabled by default. Enabling it with `spindle settings set vscode.enabled true` replaces Spindle-managed VS Code settings, the commit-message instruction array, and `.github/copilot/commit-message-style.md`. Review those files before enabling the setting.
+VS Code integration is disabled by default for new projects. Interactive `spindle init` asks whether to enable it. You can also enable it later with `spindle settings set vscode.enabled true`. Enabling it replaces Spindle-managed VS Code settings, the commit-message instruction array, and `.github/copilot/commit-message-style.md`. Review those files before enabling the setting.
 
 For global options and output formats, see the [CLI reference](../reference/cli.md).

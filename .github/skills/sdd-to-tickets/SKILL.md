@@ -5,8 +5,11 @@ argument-hint: "[spec.md path]"
 disable-model-invocation: true
 metadata:
   spindle:
-    version: 2.1.1
+    version: 2.1.2
 ---
+
+# STOP: Project setup required
+Do not proceed with, inspect, assess, or edit documentation until project setup is complete. Tell the user to use the `/spindle-project-setup` skill.
 
 # Plan SDD Tickets and Tasks
 

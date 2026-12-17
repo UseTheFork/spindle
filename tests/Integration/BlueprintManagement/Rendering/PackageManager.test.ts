@@ -2,8 +2,6 @@ import { execFileSync } from "node:child_process";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
-import { expect, test } from "vitest";
-
 import { writeFixtureCatalog } from "@test/Helpers/CatalogFixtures";
 import {
   runCliInteractiveWithFixtureCatalogRaw,
@@ -11,6 +9,7 @@ import {
   runCliWithFixtureCatalogRaw,
 } from "@test/Helpers/Cli";
 import { makeTempDir } from "@test/Helpers/TemporaryDirectories";
+import { expect, test } from "vitest";
 
 async function setupBlueprints() {
   const blueprints = await makeTempDir("spindle-package-manager-blueprints-");
@@ -109,6 +108,7 @@ test(
         { trigger: "Allow breaking-change notation?", input: "\r" },
         { trigger: "Maximum commit title length", input: "\r" },
         { trigger: "Require commit scopes?", input: "\r" },
+        { trigger: "Let Spindle manage VS Code integration?", input: "\r" },
       ],
       { SPINDLE_TEST_BLUEPRINTS_DIR: blueprints },
     );

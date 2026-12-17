@@ -238,6 +238,7 @@ test(
         { trigger: "Maximum commit title length", input: "\r" },
         { trigger: "Require commit scopes?", input: "\r" },
         { trigger: "Allow breaking-change notation?", input: "\r" },
+        { trigger: "Let Spindle manage VS Code integration?", input: "\r" },
         { trigger: "What should happen?", input: "\r" },
       ],
       { SPINDLE_TEST_BLUEPRINTS_DIR: stubsDirectory },
@@ -363,6 +364,7 @@ test(
         { trigger: "Maximum commit title length", input: "\r" },
         { trigger: "Require commit scopes?", input: "\r" },
         { trigger: "Allow breaking-change notation?", input: "\r" },
+        { trigger: "Let Spindle manage VS Code integration?", input: "\r" },
       ],
       { SPINDLE_TEST_BLUEPRINTS_DIR: stubsDirectory },
     );

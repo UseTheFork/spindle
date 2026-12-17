@@ -4,8 +4,10 @@ description: "Start or resume implementation of an approved SDD feature plan. Re
 disable-model-invocation: true
 metadata:
   spindle:
-    version: 2.0.1
+    version: 2.0.2
 ---
+
+{{ computed.project_setup_required }}
 
 # Implement a Spec
 

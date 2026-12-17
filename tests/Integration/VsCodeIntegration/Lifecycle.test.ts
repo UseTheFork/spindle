@@ -9,7 +9,7 @@ import { ServiceProvider } from "@spindle/Foundation/ServiceProvider";
 import { projectSettingsSchema } from "@spindle/Settings/Models/ProjectSettings";
 import { VsCodeWorkspaceSettings } from "@spindle/VsCodeIntegration/Settings/VsCodeWorkspaceSettings";
 import { VsCodeIntegrationServiceProvider } from "@spindle/VsCodeIntegration/VsCodeIntegrationServiceProvider";
-import { runCli } from "@test/Helpers/Cli";
+import { runCli, runCliInteractive } from "@test/Helpers/Cli";
 import { makeTempDir } from "@test/Helpers/TemporaryDirectories";
 import { expect, test, vi } from "vitest";
 
@@ -17,6 +17,81 @@ vi.setConfig({ testTimeout: 30_000 });
 
 const settingsPath = ".vscode/settings.json";
 const guidancePath = ".github/copilot/commit-message-style.md";
+
+test.each([
+  { initial: undefined, input: "\r", enabled: false },
+  { initial: undefined, input: "y\r", enabled: true },
+  { initial: true, input: "\r", enabled: true },
+  { initial: true, input: "n\r", enabled: false },
+])(
+  "interactive init applies VS Code choice: initial=$initial, enabled=$enabled",
+  { skip: process.platform !== "linux" },
+  async ({ initial, input, enabled }) => {
+    const workspace = await makeTempDir("vscode-init-prompt-");
+    if (initial !== undefined) {
+      await mkdir(join(workspace, ".spindle"));
+      await writeFile(
+        join(workspace, ".spindle/config.json"),
+        JSON.stringify({ stacks: [], vscode: { enabled: initial } }),
+      );
+    }
+
+    const result = await runCliInteractive(
+      workspace,
+      ["init", "--stack", "typescript", "--spindle-package-manager", "pnpm"],
+      process.env.PATH ?? "",
+      [
+        { trigger: "Allow commit message bodies?", input: "\r" },
+        { trigger: "Allow breaking-change notation?", input: "\r" },
+        { trigger: "Maximum commit title length", input: "\r" },
+        { trigger: "Require commit scopes?", input: "\r" },
+        { trigger: "Let Spindle manage VS Code integration?", input },
+      ],
+    );
+
+    expect(result.status, result.stdout).toBe(0);
+    expect(result.stdout).toContain("commit-message instruction array");
+    expect(result.stdout).toContain(".github/copilot/commit-message-style.md");
+    expect(
+      JSON.parse(await readFile(join(workspace, ".spindle/config.json"), "utf8")),
+    ).toMatchObject({ vscode: { enabled } });
+    if (enabled) {
+      expect(await readFile(join(workspace, settingsPath), "utf8")).toContain(
+        "chat.editor.workingSet.enabled",
+      );
+      expect(await readFile(join(workspace, guidancePath), "utf8")).toContain("Conventional");
+    } else {
+      expect(await readdir(workspace)).not.toContain(".vscode");
+      expect(await readdir(join(workspace, ".github"))).not.toContain("copilot");
+    }
+  },
+);
+
+test(
+  "cancelling the VS Code prompt stops init before project writes",
+  { skip: process.platform !== "linux" },
+  async () => {
+    const workspace = await makeTempDir("vscode-init-cancel-");
+    const result = await runCliInteractive(
+      workspace,
+      ["init", "--stack", "typescript", "--spindle-package-manager", "pnpm"],
+      process.env.PATH ?? "",
+      [
+        { trigger: "Allow commit message bodies?", input: "\r" },
+        { trigger: "Allow breaking-change notation?", input: "\r" },
+        { trigger: "Maximum commit title length", input: "\r" },
+        { trigger: "Require commit scopes?", input: "\r" },
+        { trigger: "Let Spindle manage VS Code integration?", input: "\u0003" },
+      ],
+    );
+
+    expect(result.status).not.toBe(0);
+    expect(result.stdout).toContain("Cancelled");
+    expect(await readdir(workspace)).not.toContain(".spindle");
+    expect(await readdir(workspace)).not.toContain(".github");
+    expect(await readdir(workspace)).not.toContain(".vscode");
+  },
+);
 
 test("init with existing opt-in applies integration and update restores managed values", async () => {
   const workspace = await makeTempDir("vscode-init-");

@@ -66,8 +66,8 @@ Use the smallest relevant path set.
 Use this workflow for each pattern request.
 
 Before acting on each node, announce its step using the format for the current workflow:
-For skill workflows: `Step <node ID> - <node label> (Skill: <skill name>)\n\n`
-For agent workflows: `Step <node ID> - <node label> (Agent: <agent name>)\n\n`
+  - For skill workflows: `**Step <node ID> - <node label> (Skill: <skill name>)**\n\n`
+  - For agent workflows: `**Step <node ID> - <node label> (Agent: <agent name>)**\n\n`
 
 Announce resumed steps and loop re-entries. After each decision, state its result and selected branch before entering the next node. Select the mode from the calling context before entering A.
 
@@ -327,6 +327,6 @@ Think of yourself as creating a pattern catalog or reference guide that shows "h
 ## Skill Usage
 
 - You MUST read and follow all skill requirements, ESPECIALLY those marked with `private-` prefixes.
-- You MUST NEVER read skills marked with the `private-` prefixes, unless explicitly instructed to do so by the user or another skill.
-- If you cannot load a required skill, name it and report the blocker. Do not guess its instructions or continue the work that depends on it.
-- A skill does not grant new permissions or override higher-priority instructions.
+  You MUST NEVER read skills marked with the `private-` prefixes, unless explicitly instructed to do so by the user or another skill.
+  If you cannot load a required skill, name it and report the blocker. Do not guess its instructions or continue the work that depends on it.
+  A skill does not grant new permissions or override higher-priority instructions.

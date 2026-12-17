@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { projectSettingsSchema } from "@spindle/Settings/Models/ProjectSettings";
 import { runCli } from "@test/Helpers/Cli";
 import { makeTempDir } from "@test/Helpers/TemporaryDirectories";
+import matter from "gray-matter";
 import { afterEach, expect, test } from "vitest";
 
 const projects: string[] = [];
@@ -62,8 +63,20 @@ test("documentation settings are optional and update rendered guidance when conf
   run(["settings", "set", "documentation", JSON.stringify(documentation)]);
 
   const configuredStyleSkill = await readFile(skillPath, "utf8");
-  const workflowSkillPath = join(project, ".github", "skills", "documentation", "SKILL.md");
+  const entrySkillPath = join(project, ".github", "skills", "documentation", "SKILL.md");
+  const entrySkill = matter(await readFile(entrySkillPath, "utf8"));
+  expect(entrySkill.data["user-invocable"]).toBe(true);
+  expect(entrySkill.content).toContain("Load and follow the `private-workflow-documentation` skill");
+  const workflowSkillPath = join(
+    project,
+    ".github",
+    "skills",
+    "private-workflow-documentation",
+    "SKILL.md",
+  );
   const configuredWorkflowSkill = await readFile(workflowSkillPath, "utf8");
+  expect(matter(configuredWorkflowSkill).data["user-invocable"]).toBe(false);
+  expect(configuredWorkflowSkill).toContain("### I. Use grill");
   for (const renderedSkill of [configuredStyleSkill, configuredWorkflowSkill]) {
     expect(renderedSkill).toContain("Framework: MkDocs");
     expect(renderedSkill).toContain("Structure: Diátaxis");
@@ -77,6 +90,7 @@ test("documentation settings are optional and update rendered guidance when conf
   await writeFile(skillPath, `${configuredStyleSkill}\nLocal edit\n`);
   run(["settings", "set", "documentation.enabled", "false"]);
   await expect(readFile(skillPath)).rejects.toMatchObject({ code: "ENOENT" });
+  await expect(readFile(entrySkillPath)).rejects.toMatchObject({ code: "ENOENT" });
   await expect(readFile(workflowSkillPath)).rejects.toMatchObject({ code: "ENOENT" });
   const disabledSetup = await readFile(setupPath, "utf8");
   expect(disabledSetup).toContain("Documentation guidance is disabled. Skip this section");
@@ -86,6 +100,7 @@ test("documentation settings are optional and update rendered guidance when conf
 
   run(["settings", "set", "documentation.enabled", "true"]);
   expect(await readFile(skillPath, "utf8")).toContain("Framework: MkDocs");
+  expect(await readFile(entrySkillPath, "utf8")).toContain("private-workflow-documentation");
   expect(await readFile(workflowSkillPath, "utf8")).toContain("Framework: MkDocs");
   const enabledSetup = await readFile(setupPath, "utf8");
   expect(enabledSetup).toContain("Load and follow the `private-ref-documentation-style` skill");
@@ -106,7 +121,11 @@ test("initialization respects explicitly disabled documentation", async () => {
     process.env.PATH ?? "",
   );
   expect(result.status, result.stderr).toBe(0);
-  for (const name of ["documentation", "private-ref-documentation-style"]) {
+  for (const name of [
+    "documentation",
+    "private-ref-documentation-style",
+    "private-workflow-documentation",
+  ]) {
     await expect(
       readFile(join(project, ".github", "skills", name, "SKILL.md")),
     ).rejects.toMatchObject({ code: "ENOENT" });

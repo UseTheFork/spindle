@@ -1,7 +1,7 @@
 # VS Code Integration
 
-**Status:** The settings model, assets, and init/update lifecycle integration are
-implemented. Init CLI flags and the opt-in prompt are pending.
+**Status:** The settings model, assets, init prompt, and init/update lifecycle
+integration are implemented. Init CLI flags are pending.
 
 VS Code Integration lets a project opt in to Spindle managing selected VS Code
 Workspace Settings and a commit-message guidance file. The context owns this
@@ -15,19 +15,17 @@ Settings. It defaults to `false`, including for existing projects without a
 `vscode` entry. Project Settings stores the opt-in, not copies of the managed
 VS Code setting values.
 
+Interactive init asks "Let Spindle manage VS Code integration?" It defaults to
+No for new projects and to the existing setting when one is present.
+Non-interactive init preserves the existing setting or defaults to disabled.
+The prompt explains which settings and files enabling integration replaces.
+
 Planned init CLI choices:
 
 - `--vscode` enables management.
 - `--no-vscode` disables management.
-- Without either flag, preserve an existing `vscode.enabled` choice.
-- For a new choice, interactive init asks "Let Spindle manage VS Code
-  integration?" with No selected by default. Non-interactive init defaults to
-  disabled.
 
 Explicit flags will take precedence over an existing choice and suppress the prompt.
-The opt-in prompt and CLI help must disclose that enabled management replaces
-managed setting values, the commit-message instruction array, and the entire
-commit-message guidance file.
 
 The settings workflow exposes `vscode.enabled`, including through
 `spindle settings set vscode.enabled true`. Enabling it replaces managed setting

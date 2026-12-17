@@ -8,6 +8,8 @@ metadata:
     version: 1.0.1
 ---
 
+{{ computed.project_setup_required }}
+
 Before acting, read and understand each required skill:
 
 - **REQUIRED:** `grill`
