@@ -8,6 +8,8 @@ Project Settings control Spindle behavior for one Git repository. Spindle stores
 
 Agents and Skills use the settings commands as part of project workflows. During initial setup, use the `General` agent and `/spindle-project-setup` Skill to configure documentation settings. The command examples below are also useful when you need to inspect settings directly.
 
+When you enable commit scopes in interactive setup, select from the suggested scopes or add your own. The scopes must fit the commit title length; setup prompts you to increase the limit if needed.
+
 ## List and read settings
 
 List setting keys, types, descriptions, defaults, and constraints:

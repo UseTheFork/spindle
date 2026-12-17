@@ -41,7 +41,9 @@ The `commit` object controls the public Conventional Commits skill:
 distinct lowercase kebab-case names that fit within the title limit. The limit
 must be at least 11 characters (12 when breaking changes are enabled), so every
 supported type can fit. Existing configurations without `commit` use these
-defaults.
+defaults. Interactive setup offers suggested scopes and lets users select
+existing scopes or add custom ones. If the selected scopes do not fit the title
+limit, it prompts for a longer limit.
 
 `documentation.enabled` defaults to `true`, including for existing projects
 without the setting. Set it to `false` with
